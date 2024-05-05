@@ -1,1 +1,1 @@
-a
+the CSSS discord guild used to use the [Mee6](https://mee6.xyz/en) until a point and leveling system was instead implemented into wall_e itself via the the `Levelling` cog.
