@@ -18,4 +18,4 @@
 
 [Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
 
-SFU Commands
+[SFU Commands](https://github.com/CSSS/wall_e/wiki/SFU-Commands)
