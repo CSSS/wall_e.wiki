@@ -8,7 +8,7 @@
 
 [Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
 
-Leveling Commands and Features
+[Leveling Commands and Features](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
 
 Misc Commands
 
