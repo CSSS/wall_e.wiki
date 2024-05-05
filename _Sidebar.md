@@ -1,20 +1,33 @@
-Misc Functionalities
+# Managing CSSS Discord Bots
+
+# Discord.py Features and Functionalities
 * synchronizing to discord bot slash command tree
 * How Help Messages are deleted
+* How autocomplete functions work
+* Slash Commands vs Text Commands
+* Why no testing guild?
+
+# wall_e Features and Functionalities
+Just a note, the documentation on this wiki is not necessarily exhaustive as that would lead to a duplication of documentation as there is plenty of documentation in the code itself. However, the documentation in the code is written for the target user of someone with some familiarity with discord.py and wall_e. This documentation exists to allow someone with little to no experience coding within discord.py to be better able to under the documentation in the code.
+
+## Misc Functionalities
+* Bot Channel Manager
+### Logging and Error Handling
+* How logging is setup
+* How log files contents are uploaded to the discord log channels
 * Clearing the `_warn` and `_error` channels
 * How the error handler works
-* How autocomplete functions work
+  * How github issues are created when errors are encountered
 * config/environment variables
-* Bot Channel Manager
-* How github issues are created when errors are encountered
+
+### discord.py helper commands/classes
 * How/why embed creation is standardized
-* How log files contents are uploaded to the discord log channels
 * Pagination
 * Send helper function that can be used to send messages that contain contents too big for 1 message
-* How logging is setup
 * How/why there is a custom Bot class implemented
 
-[Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
+## Commands
+### [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
 * Command Stats
   * Collecting stats
   * Generate graphs
@@ -25,7 +38,7 @@ Misc Functionalities
 * load/unload/reload messages
 * announce command
 
-[Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
+### [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
 * Loading the ban list
 * Ensuring returning banned members are kicked
 * Converting a discord ban to wall_e ban
@@ -33,13 +46,13 @@ Misc Functionalities
 * How the banned users are loaded from the autocomplete function
 * commmands: ban, unban, bans, convertban, purgebans
 
-[Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
+### [Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
 
-[Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
+### [Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
 
-[Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
+### [Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
 
-[Leveling Commands and Features](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
+### [Leveling Commands and Features](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
 * Inserting PROD levels and user points to database and cache
 * Listener to every message to increase user points
 * Listener to re-assign Leveling roles to users who re-join
@@ -48,15 +61,14 @@ Misc Functionalities
   * Check to see if the saved user name, nickname and avatar need to be updated for the leader-board website
   * Check to see if https://github.com/CSSS/wall_e_member_update_listener has marked any users as needing an update
 
+### [Misc Commands](https://github.com/CSSS/wall_e/wiki/Misc-Commands)
 
-[Misc Commands](https://github.com/CSSS/wall_e/wiki/Misc-Commands)
+### [Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
 
-[Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
-
-[Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
+### [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
 * Regular polling to see if time has come to surface a reminder
 
-[Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
+### [Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
 * Regular polling to update role cache if change detected to roles
 * How assignable roles are loaded for the auto-complete function
 * How assigned roles are loaded for the auto-complete function
@@ -64,4 +76,4 @@ Misc Functionalities
 * How non-empty roles are loaded for the auto-complete function
 * How the commands are limited to just the #bot-commands-and-misc
 
-[SFU Commands](https://github.com/CSSS/wall_e/wiki/SFU-Commands)
+### [SFU Commands](https://github.com/CSSS/wall_e/wiki/SFU-Commands)
