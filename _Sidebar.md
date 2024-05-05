@@ -14,6 +14,6 @@
      - [Leveling Features and Commands](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
      - [Misc Commands]()
      - [Moderation Commands]()
-     - [Reminder Commands]()
+     - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
      - [Role Commands]()
      - [SFU Commands]()
