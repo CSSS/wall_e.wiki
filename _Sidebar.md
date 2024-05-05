@@ -12,7 +12,7 @@
 
 [Misc Commands](https://github.com/CSSS/wall_e/wiki/Misc-Commands)
 
-Moderation Commands
+[Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
 
 Reminder Commands
 
