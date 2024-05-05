@@ -1,3 +1,23 @@
+Table of Contents
+ - [Managing CSSS Discord Bots]()
+ - [Discord.py Features and Functionalities]()
+ - [wall_e Features and Functionalities]()
+   - [Misc Functionalities]()
+     - [Logging and Error Handling]()
+     - [discord.py helper commands/classes]()
+   - [Commands]()
+     - [Administration Commands]()
+     - [Ban Features and Commands]()
+     - [Health Check Commands]()
+     - [Help Command]()
+     - [Here Command]()
+     - [Leveling Features and Commands]()
+     - [Misc Commands]()
+     - [Moderation Commands]()
+     - [Reminder Commands]()
+     - [Role Commands]()
+     - [SFU Commands]()
+
 # Managing CSSS Discord Bots
 
 # Discord.py Features and Functionalities
