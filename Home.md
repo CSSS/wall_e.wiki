@@ -1,3 +1,5 @@
+Just a note, the documentation on this wiki is not necessarily exhaustive as that would lead to a duplication of documentation as there is plenty of documentation in the code itself. However, the documentation in the code is written for the target user of someone with some familiarity with discord.py and wall_e. This documentation exists to allow someone with little to no experience coding within discord.py to be better able to under the documentation in the code.
+
 Table of Contents
  - [Managing CSSS Discord Bots]()
  - [Discord.py Features and Functionalities]()
@@ -28,7 +30,6 @@ Table of Contents
 * Why no testing guild?
 
 # wall_e Features and Functionalities
-Just a note, the documentation on this wiki is not necessarily exhaustive as that would lead to a duplication of documentation as there is plenty of documentation in the code itself. However, the documentation in the code is written for the target user of someone with some familiarity with discord.py and wall_e. This documentation exists to allow someone with little to no experience coding within discord.py to be better able to under the documentation in the code.
 
 ## Misc Functionalities
 * Bot Channel Manager
