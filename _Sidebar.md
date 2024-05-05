@@ -6,7 +6,7 @@
 
 [Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
 
-Here Command
+[Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
 
 Leveling Commands and Features
 
