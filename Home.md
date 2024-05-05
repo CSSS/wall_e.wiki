@@ -2,6 +2,7 @@ Just a note, the documentation on this wiki is not necessarily exhaustive as tha
 
 Table of Contents
  - [Managing CSSS Discord Bots]()
+ - [Getting setup to do wall_e development]()
  - [Discord.py Features and Functionalities]()
  - [wall_e Features and Functionalities]()
    - [Misc Functionalities]()
