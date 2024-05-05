@@ -10,7 +10,7 @@ Table of Contents
      - [discord.py helper commands/classes]()
    - [Commands]()
      - [Administration Commands]()
-     - [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
+     - [Ban Features and Commands](#ban-features-and-commands)
      - [Health Check Commands]()
      - [Help Command]()
      - [Here Command]()
