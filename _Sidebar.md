@@ -17,3 +17,4 @@
      - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
      - [Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
      - [SFU Commands]()
+ - [Reporting Issues in wall_e](https://github.com/CSSS/wall_e/wiki/5.-Reporting-Issues)
