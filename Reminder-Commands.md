@@ -1,1 +1,1 @@
-a
+Reminder system for wall-e that utilizes a background `get_messages` function that houses a logic that polls the database every 2 seconds in a forever `while True` loop checking for reminders that are "expired" and therefore need to be sent to the users
