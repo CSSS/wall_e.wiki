@@ -17,7 +17,7 @@ Table of Contents
      - [Leveling Features and Commands](#leveling-commands-and-features)
      - [Misc Commands]()
      - [Moderation Commands]()
-     - [Reminder Commands]()
+     - [Reminder Commands](#reminder-commands)
      - [Role Commands]()
      - [SFU Commands]()
 
