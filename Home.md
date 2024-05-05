@@ -18,7 +18,7 @@ Table of Contents
      - [Misc Commands]()
      - [Moderation Commands]()
      - [Reminder Commands](#reminder-commands)
-     - [Role Commands]()
+     - [Role Commands](#role-commands)
      - [SFU Commands]()
 
 # Discord.py Features and Functionalities
