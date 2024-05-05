@@ -21,8 +21,6 @@ Table of Contents
      - [Role Commands]()
      - [SFU Commands]()
 
-# Managing CSSS Discord Bots
-
 # Discord.py Features and Functionalities
 * synchronizing to discord bot slash command tree
 * How Help Messages are deleted
