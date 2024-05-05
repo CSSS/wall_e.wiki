@@ -1,5 +1,5 @@
  - [Managing CSSS Discord Bots](https://docs.google.com/document/d/1xr45-CVSt9sHBrj4dLP_Y2XL0SORyPji-BPKWTc0BN0/edit?usp=sharing)
- - [Getting setup to do wall_e development]()
+ - [Getting setup to do wall_e development](https://github.com/CSSS/wall_e/wiki/Getting-setup-to-do-wall_e-development)
  - [Discord.py Features and Functionalities]()
  - [wall_e Features and Functionalities]()
    - [Misc Functionalities]()
