@@ -1,1 +1,1 @@
-a
+creates a channel where the user can use role-related commands. This was done because at the beginning of each term, users used to incorrectly spam the academic text channel with floods of `.iam` or `.iamn` text commands instead of using the `bot-commands-and-misc`  channel as the rules directed.
