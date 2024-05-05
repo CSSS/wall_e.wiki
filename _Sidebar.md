@@ -4,7 +4,7 @@
 
 [Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
 
-Help Command
+[Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
 
 Here Command
 
