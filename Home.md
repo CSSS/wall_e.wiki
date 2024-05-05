@@ -20,6 +20,7 @@ Table of Contents
      - [Reminder Commands](#reminder-commands)
      - [Role Commands](#role-commands)
      - [SFU Commands]()
+ - [Reporting Issues in wall_e](https://github.com/CSSS/wall_e/wiki/5.-Reporting-Issues)
 
 # Discord.py Features and Functionalities
 * synchronizing to discord bot slash command tree
