@@ -14,7 +14,7 @@ Table of Contents
      - [Health Check Commands]()
      - [Help Command]()
      - [Here Command]()
-     - [Leveling Features and Commands]()
+     - [Leveling Features and Commands](#leveling-commands-and-features)
      - [Misc Commands]()
      - [Moderation Commands]()
      - [Reminder Commands]()
