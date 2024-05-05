@@ -1,7 +1,7 @@
 Just a note, the documentation on this wiki is not necessarily exhaustive as that would lead to a duplication of documentation as there is plenty of documentation in the code itself. However, the documentation in the code is written for the target user of someone with some familiarity with discord.py and wall_e. This documentation exists to allow someone with little to no experience coding within discord.py to be better able to under the documentation in the code. To bridge the gap between a newbie and someone with reasonable experience with discord.py and wall_e development
 
 Table of Contents
- - [Managing CSSS Discord Bots]()
+ - [Managing CSSS Discord Bots](https://docs.google.com/document/d/1xr45-CVSt9sHBrj4dLP_Y2XL0SORyPji-BPKWTc0BN0/edit?usp=sharing)
  - [Getting setup to do wall_e development]()
  - [Discord.py Features and Functionalities]()
  - [wall_e Features and Functionalities]()
