@@ -1,6 +1,6 @@
 [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
 
-Ban Features and Commands
+[Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
 
 Health Check Commands
 
