@@ -11,7 +11,7 @@
      - [Health Check Commands]()
      - [Help Command]()
      - [Here Command]()
-     - [Leveling Features and Commands]()
+     - [Leveling Features and Commands](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
      - [Misc Commands]()
      - [Moderation Commands]()
      - [Reminder Commands]()
