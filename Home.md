@@ -1,8 +1,8 @@
 Just a note, the documentation on this wiki is not necessarily exhaustive as that would lead to a duplication of documentation as there is plenty of documentation in the code itself. However, the documentation in the code is written for the target user of someone with some familiarity with discord.py and wall_e. This documentation exists to allow someone with little to no experience coding within discord.py to be better able to under the documentation in the code. To bridge the gap between a newbie and someone with reasonable experience with discord.py and wall_e development
 
 Table of Contents
- - [Managing CSSS Discord Bots](https://docs.google.com/document/d/1xr45-CVSt9sHBrj4dLP_Y2XL0SORyPji-BPKWTc0BN0/edit?usp=sharing) [FINISHED]
- - [Setting up to do Discord Bot Development](https://github.com/CSSS/discord-bot-development)
+ - [CSSS Discord Bot Accounts](https://github.com/CSSS/wall_e/wiki/CSSS-Discord-Bot-Accounts) [FINISHED]
+ - [Setting up to do Discord Bot Development](https://github.com/CSSS/discord-bot-development) [FINISHED]
  - [Getting setup to do wall_e development](https://github.com/CSSS/wall_e/wiki/Getting-setup-to-do-wall_e-development)
  - [Becoming a Bot_manager/Bot_dev](https://github.com/CSSS/wall_e/wiki/7.-Becoming-a-Bot_manager-Bot_dev)
  - [Discord.py Features and Functionalities]()
