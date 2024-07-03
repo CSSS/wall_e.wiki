@@ -30,3 +30,5 @@ wget https://raw.githubusercontent.com/CSSS/wall_e/master/download_repo.sh
 If you have forked your version
 ./run_site.sh
 ```
+
+## Setting up IDE
