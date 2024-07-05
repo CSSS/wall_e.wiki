@@ -4,7 +4,7 @@ Table of Contents
  - [CSSS Discord Bot Accounts](https://github.com/CSSS/wall_e/wiki/CSSS-Discord-Bot-Accounts) [FINISHED]
  - [Setting up to do Discord Bot Development](https://github.com/CSSS/discord-bot-development) [FINISHED]
  - [Setting up local environment for repo](https://github.com/CSSS/wall_e/wiki/Setting-up-local-environment-for-repo) [FINISHED]
- - [Wall_e Discord.py Coding Tips](https://github.com/CSSS/wall_e/wiki/Wall_e-Discord.py-Coding-Tips)
+ - [Wall_e Discord.py Coding Tips](https://github.com/CSSS/wall_e/wiki/Wall_e-Discord.py-Coding-Tips) [FINISHED]
  - [Getting setup to do wall_e development](https://github.com/CSSS/wall_e/wiki/Getting-setup-to-do-wall_e-development)
  - [Becoming a Bot_manager/Bot_dev](https://github.com/CSSS/wall_e/wiki/7.-Becoming-a-Bot_manager-Bot_dev)
  - [Discord.py Features and Functionalities]()
