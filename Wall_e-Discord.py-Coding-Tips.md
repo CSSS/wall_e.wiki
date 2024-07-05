@@ -160,5 +160,5 @@ If you need to add any logic to the cog class that the bot will execute as soon 
 You can see the list of discord events that a discord bot can listen for [here](https://discordpy.readthedocs.io/en/stable/api.html#event-reference)
 # 4. App Commands Walk-through
 the above documentation was adapted from 
-* https://webcache.googleusercontent.com/search?q=cache:qOc8clK6CCcJ:https://gist.github.com/Ash-02014/b6f57065f394b54f43666037ade38d32&cd=1&hl=en&ct=clnk&gl=us
+* https://web.archive.org/web/20220831124940/https://gist.github.com/Ash-02014/b6f57065f394b54f43666037ade38d32
 * https://gist.github.com/Samarthh2601/b6f57065f394b54f43666037ade38d32
