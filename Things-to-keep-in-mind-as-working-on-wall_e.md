@@ -1,9 +1,9 @@
-- [1. To make any needed changes to the models](#12-to-make-any-needed-changes-to-the-models)
-- [2. Local Testing Tips]()
-- [3. Before opening a PR]()
+- [1. To make any needed changes to the models](#1-to-make-any-needed-changes-to-the-models)
+- [2. Local Testing Tips](#2-local-testing-tips)
+- [3. Before opening a PR](#3-before-opening-a-pr)
 - [4. Test Cases](https://github.com/CSSS/wall_e/blob/master/Test_Cases.md)  
-- [FAQs]()
-- [Variable Initialization Details]()
+- [FAQs](#faqs)
+- [Variable Initialization Details](#variable-initialization-details)
 
 # 1. To make any needed changes to the models
 ## 1.1. Setup wall_e_models locally
