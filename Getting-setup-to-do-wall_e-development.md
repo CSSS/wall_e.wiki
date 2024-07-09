@@ -1,1 +1,0 @@
-https://github.com/CSSS/wall_e/wiki/4.-PR-Checklist
