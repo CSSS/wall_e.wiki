@@ -6,6 +6,7 @@ Table of Contents
  - [Setting up local environment for repo](https://github.com/CSSS/wall_e/wiki/Setting-up-local-environment-for-repo) [FINISHED]
  - [Wall_e Discord.py Coding Tips](https://github.com/CSSS/wall_e/wiki/Wall_e-Discord.py-Coding-Tips) [FINISHED]
  - [Things to keep in mind as working on wall_e](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e) [FINISHED]
+   - [PR Checklist](https://github.com/CSSS/wall_e/wiki/PR-Checklist)
  - [Getting setup to do wall_e development](https://github.com/CSSS/wall_e/wiki/Getting-setup-to-do-wall_e-development)
  - [Becoming a Bot_manager/Bot_dev](https://github.com/CSSS/wall_e/wiki/7.-Becoming-a-Bot_manager-Bot_dev)
  - [Discord.py Features and Functionalities]()
