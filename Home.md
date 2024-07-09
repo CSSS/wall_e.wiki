@@ -7,7 +7,7 @@ Table of Contents
  - [Wall_e Discord.py Coding Tips](https://github.com/CSSS/wall_e/wiki/Wall_e-Discord.py-Coding-Tips) [FINISHED]
  - [Things to keep in mind as working on wall_e](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e) [FINISHED]
    - [PR Checklist](https://github.com/CSSS/wall_e/wiki/PR-Checklist) [FINISHED]
- - [Becoming a Bot_manager/Bot_dev](https://github.com/CSSS/wall_e/wiki/7.-Becoming-a-Bot_manager-Bot_dev)
+ - [Becoming a Bot_manager](https://github.com/CSSS/wall_e/wiki/Becoming-a-Bot_manager) [FINISHED]
  - [Discord.py Features and Functionalities]()
  - [wall_e PROD infrastructure]()
  - [wall_e Features and Functionalities]()
