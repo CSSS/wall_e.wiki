@@ -8,11 +8,4 @@ Table of Contents
  - [Things to keep in mind as working on wall_e](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e) [FINISHED]
    - [PR Checklist](https://github.com/CSSS/wall_e/wiki/PR-Checklist) [FINISHED]
  - [Becoming a Bot_manager](https://github.com/CSSS/wall_e/wiki/Becoming-a-Bot_manager) [FINISHED]
-
-
-# Discord.py Features and Functionalities
-* synchronizing to discord bot slash command tree
-* How Help Messages are deleted
-* How autocomplete functions work
-* Slash Commands vs Text Commands
-* Why no testing guild?
+ - [Discord.py Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Discord.py-Features-and-Functionalities)
