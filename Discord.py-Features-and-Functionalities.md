@@ -4,9 +4,7 @@
      - [Global Commands](#global-commands)
      - [Guild Commands](#guild-commands)
      - [How to sync](#how-to-sync)
- - [How Help Messages are deleted]()
  - [How autocomplete functions work]()
- - [Slash Commands vs Text Commands]()
  - [Why no testing guild?]()
 
 # Loading Commands
