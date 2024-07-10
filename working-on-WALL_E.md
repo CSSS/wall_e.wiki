@@ -8,4 +8,4 @@ Table of Contents
  - [Things to keep in mind as working on wall_e](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e) [FINISHED]
    - [PR Checklist](https://github.com/CSSS/wall_e/wiki/PR-Checklist) [FINISHED]
  - [Becoming a Bot_manager](https://github.com/CSSS/wall_e/wiki/Becoming-a-Bot_manager) [FINISHED]
- - [Discord.py Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Discord.py-Features-and-Functionalities)
+ - [Discord.py Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Discord.py-Features-and-Functionalities) [FINISHED]
