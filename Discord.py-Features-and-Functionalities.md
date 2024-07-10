@@ -4,8 +4,7 @@
      - [Global Commands](#global-commands)
      - [Guild Commands](#guild-commands)
      - [How to sync](#how-to-sync)
- - [How autocomplete functions work]()
- - [Why no testing guild?]()
+ - [How autocomplete functions work](#how-autocomplete-functions-work)
 
 # Loading Commands
 
@@ -99,3 +98,33 @@ await bot.tree.sync()
 await bot.tree.sync(guild = discord.Object(id=<guild_id>))
 ```
 that you can run once the bot is up
+
+# How autocomplete functions work
+
+The introduction of slash commands brought with it the concept of [Interactions](https://discordpy.readthedocs.io/en/stable/interactions/api.html). This is an interaction. An interaction lasts the time it takes for a bot to respond to a message.
+
+![an interaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/interaction.png)
+
+The interaction brings with it the auto-complete menu in discord as you can see here.
+
+![auto-complete menu](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/auto_complete_menu.png)
+
+## Different Ways to Create Auto-Complete Menu
+
+### A static array
+
+This is what is fed into `/examples` 
+ * https://github.com/CSSS/wall_e/blob/c600b4229b90da990ec06b066f9df24a792dc7de/wall_e/extensions/misc.py#L366-L372
+ * https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/autocomplete/examples_command.py
+
+### A dynamic array
+
+Can be created on the spot using the latest information from discord
+
+Examples of this is the other auto-complete providers, which can be invoked like [this](https://github.com/CSSS/wall_e/blob/master/wall_e/extensions/role_commands.py#L295) are all located in the [wall_e/utilities/autocomplete](https://github.com/CSSS/wall_e/tree/master/wall_e/utilities/autocomplete) folder.
+
+As you can see from those other files, they have the ability to do certain filtering like [ensure only certain users call them](https://github.com/CSSS/wall_e/blob/c600b4229b90da990ec06b066f9df24a792dc7de/wall_e/utilities/autocomplete/banned_users_choices.py#L16-L18), or just work with any information they get from discord via the `interaction` object.
+
+You can see everything that `interaction` has and provides just by looking at it in debug mode.
+
+**[LIMITATION OF CREATING A MENU WITHIN AUTO_COMPLETE FUNCTION: THE RUNTIME OF THE FUNCTION CANNOT EXCEED 3 SECONDS](https://github.com/Rapptz/discord.py/issues/9620#issuecomment-1773748415)**
