@@ -58,16 +58,46 @@ With syncing an application command, there are 2 steps:
  2. registering loaded command with discord
 
 #### How WALL_E does it
- 1. [add the guild command to the `CommandTree`](https://github.com/CSSS/wall_e/blob/231c24c625624af3d8359ce8beab4b76083f43c9/wall_e/utilities/wall_e_bot.py#L104)
- 1. 
-```python
-# If you want to copy a `CommandTree` from global to a specific guild
-bot.tree.copy_global_to(guild=<GUILD_ID>)
-```
- 3. [sync the locally created `CommandTree` to a specific discord guild](https://github.com/CSSS/wall_e/blob/master/wall_e/extensions/administration.py#L336)
+ 1. [override the default `add_cog` command so that the guild_id is added in one centralized place](https://github.com/CSSS/wall_e/blob/231c24c625624af3d8359ce8beab4b76083f43c9/wall_e/utilities/wall_e_bot.py#L104) rather than having to [specify it in each class](https://github.com/CSSS/wall_e/blob/master/wall_e/extensions/misc.py#L397-L398)
+ 1. [sync the locally created `CommandTree` to a specific discord guild](https://github.com/CSSS/wall_e/blob/master/wall_e/extensions/administration.py#L336)
 
 #### How to sync an application command to just global
 
+in your cog class
+```python
+async def setup(bot):
+    await bot.add_cog(Misc())
+```
+
+and have a text command that executes
+```python
+await bot.tree.sync()
+```
+that you can run once the bot is up
 #### How to sync an application command to just a guild
+in your cog class
+```python
+async def setup(bot):
+    await bot.add_cog(Misc(guild = discord.Object(id=<guild_id>)))
+```
+
+and have a text command that executes
+```python
+await bot.tree.sync(guild = discord.Object(id=<guild_id>))
+```
+that you can run once the bot is up
 
 #### How to sync an application command to both
+in your cog class
+```python
+async def setup(bot):
+    await bot.add_cog(Misc())
+```
+
+and have a text command that executes
+```python
+bot.tree.copy_global_to(guild=<GUILD_ID>)
+await bot.tree.sync()
+await bot.tree.sync(guild = discord.Object(id=<guild_id>))
+```
+that you can run once the bot is up
