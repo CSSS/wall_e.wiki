@@ -1,5 +1,6 @@
  - [wall_e Features and Functionalities]()
    - [Misc Functionalities]()
+     - [Why no testing guild?]()
      - [How Help Messages are deleted]()
      - [Logging and Error Handling]()
      - [discord.py helper commands/classes]()
