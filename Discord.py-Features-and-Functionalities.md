@@ -1,4 +1,4 @@
- - [Synchronizing to DiscordBot CommandTree](#synchronizing-to-discordbot-commandtree)
+ - [Loading Commands](#loading-commands)
    - [Text Commands](#text-commands)
    - [Slash Commands](#slash-commands)
      - [Global Commands](#global-commands)
@@ -9,7 +9,7 @@
  - [Slash Commands vs Text Commands]()
  - [Why no testing guild?]()
 
-# Synchronizing to DiscordBot CommandTree
+# Loading Commands
 
 To start off, there is 2 different kinds of discord bot commands. text commands and slash commands
 
@@ -53,7 +53,11 @@ With both guild and global commands, the discord server is aware of those slash 
 
 ### How to sync
 
-In order to sync, you need to do 2 things:
+With syncing an application command, there are 2 steps:
+ 1. Loading the command into the bot itself.
+ 2. registering loaded command with discord
+
+#### How WALL_E does it
  1. [add the guild command to the `CommandTree`](https://github.com/CSSS/wall_e/blob/231c24c625624af3d8359ce8beab4b76083f43c9/wall_e/utilities/wall_e_bot.py#L104)
  1. 
 ```python
@@ -61,3 +65,9 @@ In order to sync, you need to do 2 things:
 bot.tree.copy_global_to(guild=<GUILD_ID>)
 ```
  3. [sync the locally created `CommandTree` to a specific discord guild](https://github.com/CSSS/wall_e/blob/master/wall_e/extensions/administration.py#L336)
+
+#### How to sync an application command to just global
+
+#### How to sync an application command to just a guild
+
+#### How to sync an application command to both
