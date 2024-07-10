@@ -1,4 +1,4 @@
- - [synchronizing to discord bot slash command tree](#synchronizing-to-discord-bot-slash-command-tree)
+ - [Synchronizing to DiscordBot CommandTree](#synchronizing-to-discordbot-commandtree)
    - [Text Commands]()
    - [Slash Commands]()
      - [Global Commands]()
