@@ -101,7 +101,7 @@ that you can run once the bot is up
 
 # How autocomplete functions work
 
-The introduction of slash commands brought with it the concept of [Interactions](https://discordpy.readthedocs.io/en/stable/interactions/api.html). This is an interaction. An interaction lasts the time it takes for a bot to respond to a message.
+The introduction of slash commands brought with it the concept of [Interactions](https://discordpy.readthedocs.io/en/stable/interactions/api.html). This image below is a visual representation of an interaction. An interaction lasts the time it takes for a bot to respond to a message.
 
 ![an interaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/interaction.png)
 
