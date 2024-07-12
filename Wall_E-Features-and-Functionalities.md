@@ -1,41 +1,129 @@
- - [wall_e Features and Functionalities]()
-   - [Misc Functionalities]()
-     - [Why no testing guild?]()
-     - [How Help Messages are deleted]()
-     - [Logging and Error Handling]()
-     - [discord.py helper commands/classes]()
-   - [Commands]()
-     - [Administration Commands]()
-     - [Ban Features and Commands](#ban-features-and-commands)
-     - [Health Check Commands]()
-     - [Help Command]()
-     - [Here Command]()
-     - [Leveling Features and Commands](#leveling-commands-and-features)
-     - [Misc Commands]()
-     - [Moderation Commands]()
-     - [Reminder Commands](#reminder-commands)
-     - [Role Commands](#role-commands)
-     - [SFU Commands]()
+  - [Misc Functionalities]()
+    - [Bot Channel Manager]()
+    - [Why no Testing Guild?]()
+    - [How Help Messages are Deleted]()
+    - [How Logging is Done]()
+      - [logger Setup]()
+      - [How Log file contents are uploaded to discord]()
+    - [How Errors are handled]()
+      - [How Errors in Command are Handled]()
+      - [How Errors are Reported on GitHub]()
+      - [How `_warn` and `_error` channels can be cleared]()
+    - [config/environment variables]()
+    - [Helper Commands/Classes]()
+      - [How/Why Embed Creation is Standardized]()
+      - [Pagination]()
+      - [Custom Send Function]()
+      - [Why a custom bot class is implemented]()
+  - [Commands]()
+    - [Administration Commands]()
+    - [Ban Features and Commands](#ban-features-and-commands)
+    - [Health Check Commands]()
+    - [Help Command]()
+    - [Here Command]()
+    - [Leveling Features and Commands](#leveling-commands-and-features)
+    - [Misc Commands]()
+    - [Moderation Commands]()
+    - [Reminder Commands](#reminder-commands)
+    - [Role Commands](#role-commands)
+    - [SFU Commands]()
+
+
+# Misc Functionalities
+
+## Bot Channel Manager
+
+There are 2 types of text channels that the bot keeps track of/interacts with:
+ 1. Log Channels
+ 1. Functionality Channels [for lack of a better word]
+
+The logs channels are the ones under the category `WALL-E LOGS` on the CSSS Discord Guild. these are created by the [`create_or_get_channel_id_for_service`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/bot_channel_manager.py#L117)
+
+Functionality Channels are ones that are used for any other reason, from creating the channel where reminders are sent to channels where role-commands are limited to, etc. These are created by the [`create_or_get_channel_id`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/bot_channel_manager.py#L192)
+
+
+The major difference between those 2 functions are just that the log channels are created under the `WALL-E LOGS` category while the functional category creates the channel with no logic for where to place it. It is up to the moderator of the guild to place the functional channels bot channels in the correct place.
+
+
+## Why no Testing Guild?
+https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L66-L72
+
+## How Help Messages are Deleted
+As you may have noticed, help messages auto-delete after a period of time. I implemented this auto-delete as there's really no reason for them to stick around after the user has learnt what they need to learn and pollute the channel.
+
+There were 2 ways to implement the auto-delete.
+ 1. use the python `sleep` command to wait a period of time and then delete within the same function that sends off the help message. This would have been done right after the function that returns the `msg` variable in pieces of [code like this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56) [there are multiple instances of that kind of logic in that file]. It would have replaced the code that starts with `await HelpMessage.insert_record(`. There is one problem with this approach however, and that is that if someone called the help command and then before the delete kicks in, if WALL_E is restarted for any reason, then the help message will be left behind and someone has to manually go in there and delete it. To address this problem, I went with option 2.
+  1. A way to address being able to delete an existing help message even after a restart is to persist the details of the help message. And this is where the database comes in. As you can see from the code block [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56), I save the necessary details about the help message to the database. The `message_id` and `channel_id` are necessary for actually deleting the message. `time_created` is necessary to know when to delete the message. `channel_name` is really just in case debugging was ever needed.  
+  How does the help message actually get deleted?  
+  discord.py thankfully has a mechanism perfectly suited for this kind of background task, called appropriately [`tasks`](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html). I started the task [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L52) and the task that does the deletion is [here](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/delete_help_messages.py)
+
+
+## How Logging is Done
+
+### logger Setup
+Every cog class makes the [`following calls`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L40-L44) to [`setup_logger.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/setup_logger.py) which does the logging setup.
+
+There are 2 functions that sets up the logging:
+ 1. `sys`'s redirector setup function `_setup_sys_logger`: since Python has a great feature where you can pretty easily direct even python errors to a logger, I have a function that does that setup early in [`global_vars.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/global_vars.py#L16) so that any errors will be caught by the logger as early as possible.
+ 1. service's logger setup function `_setup_logger`: each cog class [amongst other places] initializes their [`logger in their constructor`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L40-L44). Anything that goes into the service logger will also get caught by the `sys` logger. So `sys` logger will for the most part capture logs that have already been printed by a service logger. except in the case of python exception/errors, those will always only be caught by `sys` logger. The only error caught by a service's logger is things the developer purposefully logged at the error level, like [this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L282)
+
+
+### How Log file contents are uploaded to discord
+First off, **why** are log files uploaded to discord?  
+cause it's easy to look at them quickly by opening discord then it is by sshing into the wall_e server.
+
+Taking, `Misc` by example, the [`upload_` functions](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L56-L80) calls `start_file_uploading` which calls a bunch of functions, one of them being making a [background `task`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/file_uploading.py#L27-L31) for [`log_channel.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/log_channel.py), what this does it just continuously read the log file created by the logger object and anytime there is any new lines in the file, they will be read and then written to the correct text channel.
 
 
 
-# wall_e Features and Functionalities
 
-## Misc Functionalities
-* Bot Channel Manager
-### Logging and Error Handling
-* How logging is setup
-* How log files contents are uploaded to the discord log channels
-* Clearing the `_warn` and `_error` channels
-* How the error handler works
-  * How github issues are created when errors are encountered
-* config/environment variables
+## How Errors are handled
 
-### discord.py helper commands/classes
-* How/why embed creation is standardized
-* Pagination
-* Send helper function that can be used to send messages that contain contents too big for 1 message
-* How/why there is a custom Bot class implemented
+### How Errors in Command are Handled
+What happens if the discord.py library experiences an error?  
+the default error handlers are [overwritten](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L49-L50) with the error handlers in [`error_handlers.py`](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/error_handlers.py).
+
+This gives us the option to handle some errors more gracefully, like send the user a message back on discord with details of the error so they know how to correctly call a command or allows us to just [log](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L115-L117) the error and move on. Or if all else fails and an unexpected and unknown exception is encountered, then the full [stack-trace is printed](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L169-L183)
+
+### How Errors are Reported on GitHub
+In addition to uploading errors to discord, I also had the bot create [issues on the WALL_E GitHub repo](https://github.com/CSSS/wall_e/issues). why?
+ 1. better error tracking
+ 1. I personally go to discord maybe once a week and if it's only reported there, I'd be rather late in fixing it.
+
+How does it work?
+
+the same [`upload_` functions](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L56-L80) also [creates a task](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/file_uploading.py#L32-L34) for each log file for each cog. 
+
+the [`error_reporter.py`](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/error_reporter.py) will run just on the debug file and through [some logic](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/error_reporter.py#L27-L50) I had to play around with, where I tried my best to ensure that a stack-trace for a particular error get [reported to github](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/create_github_issue.py) issue only once.
+
+
+### How `_warn` and `_error` channels can be cleared
+What needs to happen after an issue the bot experienced has been fixed?  
+ 1. the GitHub issue needs to be [closed](https://github.com/CSSS/wall_e/issues/646)
+ 1. the text channels need to be cleared.
+
+If you want to clear a `_warn` or `_error` channel, you can do that with emoji reactions.
+
+if you want to delete all the messages in the channel, you can just emoji react with `:arrow_up:` and that will trigger the [`reaction_detected`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/detect_reactions.py#L65C11-L65C28) function that was registered [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L51) to happen whenever an emoji reaction is detected to a message.
+
+![the up arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/up_arrow.png)
+If the up arrow is detected, that function will delete all the messages in the channel that the up arrow was detected, starting from the message that was reacted to and up in the conversation history. Any messages after the message with the reaction will be left.
+
+**However**, if you want to delete a stack-trace but not the ones above it, you need to first react to the top-most message to delete with the `:arrow_down:` emoji before using the `:arrow_up:`
+
+![the down arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/down_arrow.png)
+
+## config/environment variables
+
+## Helper Commands/Classes
+
+### How/Why Embed Creation is Standardized
+
+### Pagination
+
+### Custom Send Function
+
+### Why a custom bot class is implemented
 
 ## Commands
 ### [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
