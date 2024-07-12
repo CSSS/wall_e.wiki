@@ -1,14 +1,14 @@
-  - [Misc Functionalities]()
-    - [Bot Channel Manager]()
-    - [Why no Testing Guild?]()
-    - [How Help Messages are Deleted]()
-    - [How Logging is Done]()
-      - [logger Setup]()
-      - [How Log file contents are uploaded to discord]()
-    - [How Errors are handled]()
-      - [How Errors in Command are Handled]()
-      - [How Errors are Reported on GitHub]()
-      - [How `_warn` and `_error` channels can be cleared]()
+  - [Misc Functionalities](#misc-functionalities)
+    - [Bot Channel Manager](#bot-channel-manager)
+    - [Why no Testing Guild?](#why-no-testing-guild)
+    - [How Help Messages are Deleted](#how-help-messages-are-deleted)
+    - [How Logging is Done](#how-logging-is-done)
+      - [logger Setup](#logger-setup)
+      - [How Log file contents are uploaded to discord](#how-log-file-contents-are-uploaded-to-discord)
+    - [How Errors are handled](#how-errors-are-handled)
+      - [How Errors in Command are Handled](#how-errors-in-command-are-handled)
+      - [How Errors are Reported on Github](#how-errors-are-reported-on-github)
+      - [How `_warn` and `_error` channels can be cleared](#how-_warn-and-_error-channels-can-be-cleared)
     - [config/environment variables]()
     - [Helper Commands/Classes]()
       - [How/Why Embed Creation is Standardized]()
@@ -85,7 +85,7 @@ the default error handlers are [overwritten](https://github.com/CSSS/wall_e/blob
 
 This gives us the option to handle some errors more gracefully, like send the user a message back on discord with details of the error so they know how to correctly call a command or allows us to just [log](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L115-L117) the error and move on. Or if all else fails and an unexpected and unknown exception is encountered, then the full [stack-trace is printed](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L169-L183)
 
-### How Errors are Reported on GitHub
+### How Errors are Reported on Github
 In addition to uploading errors to discord, I also had the bot create [issues on the WALL_E GitHub repo](https://github.com/CSSS/wall_e/issues). why?
  1. better error tracking
  1. I personally go to discord maybe once a week and if it's only reported there, I'd be rather late in fixing it.
