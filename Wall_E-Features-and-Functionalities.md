@@ -9,7 +9,11 @@
       - [How Errors in Command are Handled](#how-errors-in-command-are-handled)
       - [How Errors are Reported on Github](#how-errors-are-reported-on-github)
       - [How `_warn` and `_error` channels can be cleared](#how-_warn-and-_error-channels-can-be-cleared)
-    - [config/environment variables]()
+    - [Config Variables](#config-variables)
+      - [What is `WallEConfig`?](#what-is-walleconfig)
+      - [Where/how is `WallEConfig` used?](#wherehow-is-walleconfig-used)
+      - [How does `WallEConfig` set the variables?](#how-does-walleconfig-set-the-variables)
+        - [How the environment variable get set?](#how-the-environment-variable-get-set)
     - [Helper Commands/Classes]()
       - [How/Why Embed Creation is Standardized]()
       - [Pagination]()
@@ -17,15 +21,15 @@
       - [Why a custom bot class is implemented]()
   - [Commands]()
     - [Administration Commands]()
-    - [Ban Features and Commands](#ban-features-and-commands)
+    - [Ban Features and Commands]()
     - [Health Check Commands]()
     - [Help Command]()
     - [Here Command]()
-    - [Leveling Features and Commands](#leveling-commands-and-features)
+    - [Leveling Features and Commands]()
     - [Misc Commands]()
     - [Moderation Commands]()
-    - [Reminder Commands](#reminder-commands)
-    - [Role Commands](#role-commands)
+    - [Reminder Commands]()
+    - [Role Commands]()
     - [SFU Commands]()
 
 
@@ -53,9 +57,11 @@ As you may have noticed, help messages auto-delete after a period of time. I imp
 
 There were 2 ways to implement the auto-delete.
  1. use the python `sleep` command to wait a period of time and then delete within the same function that sends off the help message. This would have been done right after the function that returns the `msg` variable in pieces of [code like this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56) [there are multiple instances of that kind of logic in that file]. It would have replaced the code that starts with `await HelpMessage.insert_record(`. There is one problem with this approach however, and that is that if someone called the help command and then before the delete kicks in, if WALL_E is restarted for any reason, then the help message will be left behind and someone has to manually go in there and delete it. To address this problem, I went with option 2.
-  1. A way to address being able to delete an existing help message even after a restart is to persist the details of the help message. And this is where the database comes in. As you can see from the code block [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56), I save the necessary details about the help message to the database. The `message_id` and `channel_id` are necessary for actually deleting the message. `time_created` is necessary to know when to delete the message. `channel_name` is really just in case debugging was ever needed.  
-  How does the help message actually get deleted?  
-  discord.py thankfully has a mechanism perfectly suited for this kind of background task, called appropriately [`tasks`](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html). I started the task [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L52) and the task that does the deletion is [here](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/delete_help_messages.py)
+ 1. A way to address being able to delete an existing help message even after a restart is to persist the details of the help message. And this is where the database comes in. As you can see from the code block [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56), I save the necessary details about the help message to the database. The `message_id` and `channel_id` are necessary for actually deleting the message. `time_created` is necessary to know when to delete the message. `channel_name` is really just in case debugging was ever needed.  
+  
+**How does the help message actually get deleted?**  
+
+discord.py thankfully has a mechanism perfectly suited for this kind of background task, called appropriately [`tasks`](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html). I started the task [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L52) and the task that does the deletion is [here](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/delete_help_messages.py)
 
 
 ## How Logging is Done
@@ -113,7 +119,50 @@ If the up arrow is detected, that function will delete all the messages in the c
 
 ![the down arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/down_arrow.png)
 
-## config/environment variables
+## Config Variables
+
+Like any respectable code-base, WALL_E has a need for config variables that dictate anything from the names of the channels to use for certain purposes to the database connection.
+
+You can see the list of config variables that WALL_E pulls in the [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini)
+
+the WALL_e code-base configuration variable setup is configured to use the following concepts:
+
+ 1. [INI file](https://en.wikipedia.org/wiki/INI_file)
+ 1. [Environment variable](https://en.wikipedia.org/wiki/Environment_variable)
+    1. [.env file](https://medium.com/@michaeldipasquale313/using-env-files-what-they-are-and-when-to-use-them-4f4812c5732f)
+ 1. [configparser](https://docs.python.org/3/library/configparser.html)
+
+### What is `WallEConfig`?
+
+the [class](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py) that handles the setup and initialization of the configuration variables that WALL_E needs.
+
+### Where/how is `WallEConfig` used?
+
+The first piece of logic that uses the `WallEConfig` logic is actually the script that [sets up the Django connection](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/django_settings.py#L6). It needs the environment variable to get the necessary credentials for setting up a connection to the database.
+
+Right after the Django connection is established, then WALL_e [itself](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/utilities/global_vars.py#L14) uses the `WallEConfig` logic. That `wall_e_config` is used in multiple files and classes as it's the entry-point to getting the value of a config variables from inside the code.
+
+### How does `WallEConfig` set the variables?
+
+There is some complexity here that I will attempt to break down.
+
+The first thing that `WallEConfig` does is to read in the specified [ini](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py#L15-L22) file that it will use to create the general structure of the config object `self.config`.
+
+Then it will [iterate](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py#L24-L28) through each `key`/`value` in `self.config`.
+
+If any of the values it read from the `.ini` have a corresponding environment entry, the `.ini` value will be replaced with the environment entry.
+
+#### How the environment variable get set?
+As you may notice, [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini) contains no actual values.
+
+This is because I wanted the `.local.ini` to be a representative only of the possible variables that WALL_E will read. Not an indicator of the values themselves. This was done for a two-fold reason:
+
+ 1. I found myself often changing the values of certain variables that WALL_E would need to read via configuration and given that `local.ini` is a file in the repo, I didn't like have to constantly mess with git as I changed the values
+ 1. I wanted to give fellow developers the freedom to set the variables to whatever they wanted and not have to be defaulted to the values I prefer.
+
+As such, how the values are read is:
+ 1. an `.env` file is created by the [.run_walle.py](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L427-L445) at the [following location](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L11) with the necessary variables
+ 1. Then when running WALL_E in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
 
 ## Helper Commands/Classes
 
