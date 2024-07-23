@@ -162,7 +162,7 @@ This is because I wanted the `.local.ini` to be a representative only of the pos
 
 As such, how the values are read is:
  1. an `.env` file is created by the [.run_walle.py](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L427-L445) at the [following location](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L11) with the necessary variables
- 1. Then when running WALL_E in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
+ 1. Then when running WALL_E in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
 
 ## Helper Commands/Classes
 
