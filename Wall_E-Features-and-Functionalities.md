@@ -167,10 +167,28 @@ As such, how the values are read is:
 ## Helper Commands/Classes
 
 ### How/Why Embed Creation is Standardized
+As you can see [here](https://discord.com/developers/docs/resources/message#embed-object-embed-limits), the embed objects on discord have limits to how many characters each field can take. As well as the number of fields that an embed can contain.
+
+Having people make their own embeds in the code and send it obviously can be done, but given that embeds are commonly created with dynamic strings where the content is determined at run-time, there is not often a guarantee that the limitations won't be exceeded. And if limitations are exceeded, what happens is the bot does not respond to the command and instead throws out a stack trace error and the user will most likely not know what happened as it's not intuitive for most of the CSSS Discord Guild users to know to check the logs if the bot acts weird.
+
+So the best way to handle this kind of situation imo was to setup a centralized helper method for creating embeds that will check each given input to make sure it fits within the limits set by discord, and if not, instead of a completed embed being returned, `False` is returned and the it's on the developer of the particular logic being implemented to decide what to do if what they are using to create an embed exceeds the limits.
+
+As you can see here:
+https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/extensions/reminders.py#L151-L174
+
 
 ### Pagination
 
+A very basic functionality of the bot is just the ability to paginate. the way that navigation works is that the bot adds certain reactions to an embed message in order to provide navigation, specifically, the forward [⏩], backward [⏪] or done [✅] emoji. Then when someone clicks on one of the emojis, there is a loop running that will detect that reaction and change the page variables [`prev_page` and `current_page` ] accordingly: https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L100-L141
+
+We used to use a pagination helper function that did just pagination of a text message and nothing special, the [`paginate`](https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L148) function. However that was last used back when the `role` and `Role` commands used it [they now use the embed paginator too]. Now the pagination function use exclusively is the [`paginate_embed`](https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L12) function which is capable of paginating through embed messages as the name suggests.
+
+
 ### Custom Send Function
+
+Given that the bot sometimes sends message that can be long in length and therefore will hit the limitation of <2000 characters, there was a need for a function that can take in the desired attributes of a message [`content`, `tts`, `embed`, `file`, etc] and be capable of automatically breaking down the `contents` into multiple messages that are each 2000 characters in length at max.
+
+This was particularly useful for the `.exc` command that admins can run, as `ls -l` can have a very big output.
 
 ### Why a custom bot class is implemented
 
