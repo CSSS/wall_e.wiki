@@ -201,7 +201,7 @@ but we have a custom python class called [`WalleBot`](https://github.com/CSSS/wa
 ```python
 bot = WalleBot()
 ```
-[`global_vars.py](https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/global_vars.py#L42)
+[`global_vars.py`](https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/global_vars.py#L42)
 
 First things first, what is going on with `WalleBot` it's relationship with `commands.Bot` is something called inheritance, [this video](https://www.youtube.com/watch?v=RSl87lqOXDE) is a good introduction to that concept [feel free to look for more videos if you need help understanding]
 
