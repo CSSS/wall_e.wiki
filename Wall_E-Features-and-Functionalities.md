@@ -18,7 +18,7 @@
       - [How/Why Embed Creation is Standardized](#howwhy-embed-creation-is-standardized)
       - [Pagination](#pagination)
       - [Custom Send Function](#custom-send-function)
-      - [Why a custom bot class is implemented]()
+      - [Why a custom bot class is implemented](#why-a-custom-bot-class-is-implemented)
   - [Commands]()
     - [Administration Commands]()
     - [Ban Features and Commands]()
@@ -191,6 +191,26 @@ Given that the bot sometimes sends message that can be long in length and theref
 This was particularly useful for the `.exc` command that admins can run, as `ls -l` can have a very big output.
 
 ### Why a custom bot class is implemented
+
+As you may have noticed if you have looked online for examples of discord bots and also when trying to troubleshoot an issue, that the most common way to initialize a `bot` object is by doing 
+```python
+bot = commands.Bot(command_prefix='.', intents=intents, help_command=EmbedHelpCommand())`
+```
+
+but we have a custom python class called [`WalleBot`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/wall_e_bot.py#L32) that we initialize instead with
+```python
+bot = WalleBot()
+```
+[`global_vars.py](https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/global_vars.py#L42)
+
+First things first, what is going on with `WalleBot` it's relationship with `commands.Bot` is something called inheritance, [this video](https://www.youtube.com/watch?v=RSl87lqOXDE) is a good introduction to that concept [feel free to look for more videos if you need help understanding]
+
+So, why I implemented a custom bot subclass? the bot class itself is the basic essentials that a discord bot needs to be able to initialize and connect to the discord API.
+
+**However**, our bot has several things it needs on top of that, from a custom initialization code [for setting the `BotChannelManager` to the `command_prefix` to the `help_command`] to updating the `run` command so that the custom `log_handler` is automatically specified, to all the custom listeners that are added in the `setup_hook`.
+
+Basically, there are several custom configurations that the CSSS Discord Guild Bot need to function correctly and therefore making it appropriate to create a custom bot to setup those custom initializations while setting up the general connection to discord's API.
+
 
 ## Commands
 ### [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
