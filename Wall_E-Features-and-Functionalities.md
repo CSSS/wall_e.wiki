@@ -194,7 +194,7 @@ This was particularly useful for the `.exc` command that admins can run, as `ls 
 
 As you may have noticed if you have looked online for examples of discord bots and also when trying to troubleshoot an issue, that the most common way to initialize a `bot` object is by doing 
 ```python
-bot = commands.Bot(command_prefix='.', intents=intents, help_command=EmbedHelpCommand())`
+bot = commands.Bot(command_prefix='.', intents=intents, help_command=EmbedHelpCommand())
 ```
 
 but we have a custom python class called [`WalleBot`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/wall_e_bot.py#L32) that we initialize instead with
