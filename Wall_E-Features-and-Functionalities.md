@@ -19,8 +19,15 @@
       - [Pagination](#pagination)
       - [Custom Send Function](#custom-send-function)
       - [Why a custom bot class is implemented](#why-a-custom-bot-class-is-implemented)
-  - [Commands]()
-    - [Administration Commands]()
+  - [Commands](#commands)
+    - [Administration Commands](#administration-commands)
+      - [Features](#features)
+        - [Command Statistics](#command-statistics)
+        - [Dev Tools for Local Guild](#dev-tools-for-local-guild)
+        - [Extension/Cog Loading](#extensioncog-loading)
+      - [Other Commands](#other-commands)
+        - [announce](#announce)
+        - [sync](#sync)
     - [Ban Features and Commands]()
     - [Health Check Commands]()
     - [Help Command]()
@@ -211,18 +218,32 @@ So, why I implemented a custom bot subclass? the bot class itself is the basic e
 
 Basically, there are several custom configurations that the CSSS Discord Guild Bot need to function correctly and therefore making it appropriate to create a custom bot to setup those custom initializations while setting up the general connection to discord's API.
 
+To see a more clear representation of the benefits of the custom class, take a look at the `setup` function in each of the [`extensions`](https://github.com/CSSS/wall_e/tree/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions) folders. As you may notice, each cog is available only on the CSSS discord guild [and not as a global command] despite the fact that when doing `bot.add_cog`, we are not specifying any discord guild and that usually leads to the commands being global commands.
+
+This is because in [`wall_e_bot.py`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/wall_e_bot.py#L95-L105), we are overriding the `Bot.add_cog` method to ensure that the guild  object is specified before calling the `Bot.add_cog` method that is being overridden [aka the superclass]. This way we are ensuring that regardless of whether or not the developer of an extension remembered to include the `guild` in the call to `add_cog`, that parameter will still be used in the call to `Bot.add_cog`.
+
+This centralization of code logic is a benefit of the custom `WalleBot` class.
+
 
 ## Commands
 ### [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
-* Command Stats
-  * Collecting stats
-  * Generate graphs
-* Dev Tools for Local Guild
-  * Deleting Log Channels
-  * Purge Messages in Channel
-* How the loaded extensions are retrieved from the autocomplete function
-* load/unload/reload messages
-* announce command
+#### Features
+##### Command Statistics
+allows the `Bot_manager` to be able to create a graph that can help illustrate certain details about the usage of the commands.
+  * Collecting stats: the [`save_command_stat`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L54-L64) is called by [`save_command_stats`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L42-L51) [when it's a text command] or [`on_app_command_completion`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L29-L39) [when it's a slash command] in order to save an entry to `CommandStat` with the details needed to visualize the data.
+  * Generate graphs: [`this code`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L406-L534) is responsible for reading the results from the database and using `matplotlib.pyplot` and `numpy` to generate the graph that is saved as an image and then send to discord via an attachment to a message.
+##### Dev Tools for Local Guild
+  * Deleting Log Channels: implemented with [`delete_log_channels`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L146-L169). it's an easy way to delete all the log channels that the bot created so it can run once your dev work is over to clean up your guild.
+  * Purge Messages in Channel: implemented with [`purge_messages`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L171-L218). An easy way to delete the last X messages from a channel if you want to delete messages you used to test the bot in a local guild.
+##### Extension/Cog Loading
+* `load`/`unload`/`reload` commands: not used much due to our C.I. where we re-deploy wall_e every time a change has been made. Nevertheless, we have [`load`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L220-L246), [`unload`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L248-L270), [`reload`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L272-L298) commands that allow us to as the name suggest, `load`, `unload`, and `reload` a cog/extension. To note however, that if you load or reload a cog **after** the bot has already started and  connected to the discord gateway, any commands that listen for the `on_ready` signal to setup stuff like channels needed for a certain cog will not run cause `on_ready` is a signal received by the bot only on **initial bot connection** and not **cog loading**.
+  * How the loaded extensions are retrieved from the autocomplete functions and provided to the `load`/`unload`/`reload` functions: [`wall_e/utilities/autocomplete/extensions_load_choices.py`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/autocomplete/extensions_load_choices.py)
+
+#### Other Commands
+##### announce
+[a command](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L343-L367) that allows the `Bot_manager` to announce a new feature on the announcement channel via the bot.
+##### sync
+[a sync command](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/administration.py#L320-L341) that allows the re-syncing of the [bot tree](https://github.com/CSSS/wall_e/wiki/Discord.py-Features-and-Functionalities#slash-commands)
 
 ### [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
 * Loading the ban list
