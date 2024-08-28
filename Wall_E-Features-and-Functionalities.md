@@ -37,9 +37,10 @@
       - [Deleting the messages from a banned user](#deleting-the-messages-from-a-banned-user)
       - [How auto-complete shows the banned users](#how-auto-complete-shows-the-banned-users)
       - [How a user is unbanned](#how-a-user-is-unbanned)
-    - [Health Check Commands]()
-    - [Help Command]()
-    - [Here Command]()
+    - [Health Check Commands](#health-check-commands)
+    - [Help Command](#help-command)
+      - [Why are the help command embed messages being saved to the DB?](#why-are-the-help-command-embed-messages-being-saved-to-the-db)
+    - [Here Command](#here-command)
     - [Leveling Features and Commands]()
     - [Misc Commands]()
     - [Moderation Commands]()
@@ -301,14 +302,32 @@ I went the second route just cause there have been times when the bot might take
 [the auto-complete menu](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/ban.py#L507C45-L507C61) calls the [`get_banned_users`](https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/autocomplete/banned_users_choices.py) command which [creates the `banned_users` list using the `ban_list`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/autocomplete/banned_users_choices.py#L21-L25)
 
 #### How a user is unbanned
-What differentiates a banned from an unbanner user is that an banned user [has `None` for the `unban_date`](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L99). So once a user is unbanned, their ban is removed by setting the `unban_date` rather then removing all record of their ban.
+What differentiates a banned from an unbanned user is that an banned user [has `None` for the `unban_date`](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L99). So once a user is unbanned, their ban is removed by setting the `unban_date` rather then removing all record of their ban.
 
 
-### [Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
+### Health Check Commands
+It's common for any system to have ways to verify it's online status, just as a way to interact with a system and see if it can respond to simple user interactions in the event that other commands are being problematic and a person can see if the entire system is having issues or just those particular bits of code.
 
-### [Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
+The two health checks we implemented is [`/ping`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/health_checks.py#L55-L66) and [`/echo`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/health_checks.py#L68-L79)
 
-### [Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
+You can play around with them to see how they work, very simple.
+
+### Help Command
+We used to have a help command that @modernNeo had personally [badly] implemented before that was scrapped and I updated the code to just utilize the default built-in [HelpCommand](https://discordpy.readthedocs.io/en/stable/ext/commands/api.html?highlight=defaulthelpcommand#help-commands) and build on top of it.
+
+The functionality I built on top of it is:
+ 1. [Overall Help Command](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/help_commands.py#L14-L56): `.help`
+ 1. [when the help command is called on specific Cog](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/help_commands.py#L58-L71): `.help Leveling`
+ 1. [when the help command is called for a specific command](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/help_commands.py#L73-L86): `.help show_xp`
+ 1. [and the function that is called and sent off when an error is encountered with the help command](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/help_commands.py#L88-L100)
+
+#### Why are the help command embed messages being saved to the DB?
+As you can see in the last line of every command I reference above, I am saving information about the embed message that is sent [to the database](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/help_commands.py#L51-L56). You can find out why [here](#how-help-messages-are-deleted).
+
+
+### Here Command
+Explanation for why this command exists [here](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/here.py#L1-L3)
+
 
 ### [Leveling Commands and Features](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
 * Inserting PROD levels and user points to database and cache
