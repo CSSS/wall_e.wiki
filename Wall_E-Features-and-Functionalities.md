@@ -41,7 +41,34 @@
     - [Help Command](#help-command)
       - [Why are the help command embed messages being saved to the DB?](#why-are-the-help-command-embed-messages-being-saved-to-the-db)
     - [Here Command](#here-command)
-    - [Leveling Features and Commands]()
+    - [Leveling Features and Commands](#leveling-commands-and-features)
+      - [Data Management](#data-management)
+      - [Level](#level)
+      - [User Point](#userpoint)
+      - [User Image](#user-image)
+      - [Data Initialization](#data-initialization)
+      - [Level Data](#level-data)
+      - [Fresh DB](#fresh-db)
+      - [An Existing DB](#an-existing-db)
+      - [User Data](#user-data)
+      - [Fresh DB](#fresh-db-1)
+      - [An Existing DB](#an-existing-db-1)
+      - [Listeners](#listeners)
+      - [When message is sent on the guild](#when-message-is-sent-on-the-guild)
+      - [When user re-joins the guild](#when-user-re-joins-the-guild)
+      - [Verification of Discord XP Level Roles](#verification-of-discord-xp-level-roles)
+      - [Data Refreshers](#data-refreshers)
+      - [Actives](#actives)
+      - [Lurkers](#lurkers)
+        - [Bucket Numbers](#bucket-numbers)
+      - [Commands](#commands-1)
+        - [set_level_name](#set_level_name)
+        - [remove_level_name](#remove_level_name)
+        - [rank](#rank)
+        - [levels](#levels)
+        - [ranks](#ranks)
+        - [hide_xp](#hide_xp)
+        - [show_xp](#show_xp)
     - [Misc Commands]()
     - [Moderation Commands]()
     - [Reminder Commands]()
@@ -406,7 +433,8 @@ Once `wall_e_member_update_listener` marks a user as needing an update, [`proces
 
 On the rare off-chance that either a lurker had their info updated *or* the update for an active was missed, I also implement a function that runs in the background [[`process_leveling_profile_data_for_lurkers`]](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L472-L514). Since it had to make sure all users get their profile checked on a consistent basis outside of the active schedule, I decided that I would need to determine how many users to update in an hour since it'd be a terrible idea to update all 7000+ users in one go.
 
-####### Bucket Numbers
+###### Bucket Numbers
+
 So instead of updating all 7000+ users in one go, I had to find a way to divide them into smaller update groups. and since the CDN links [the link to the user avatar images that are stored on discord] expire every 2 weeks, I had to make sure that all users have their avatar image link updated everytime the current CDN link expires. and since I wanted to do the update once an hour, that means doing an update once every 14 * 24 == 336  hours. which means 336 buckets.
 
 So if a new user appear in the DB without a bucket_number, [this function](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L516-L569) determine which bucket number currently has the lowest number of users and assigns that bucket number to the user.
