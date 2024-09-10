@@ -370,7 +370,7 @@ there are 2 different kinds of data that WALL_E keeps track of for the Leveling 
 ##### Level
 * [the level number](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L569-L571)
 * [total number of points required to reach the level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L572-L574)
-* [the number of points needed to progress from the curent level to the next level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L576C5-L578)
+* [the number of points needed to progress from the current level to the next level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L576C5-L578)
 * [the ID and name of the discord role associated with the XP level to assign to users at that XP level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L580-L588)
 ##### UserPoint
 the details for each user and how many points they have
@@ -379,7 +379,7 @@ the details for each user and how many points they have
 * [the number of messages the user has sent that have counted towards their points](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L260-L262)
 * [the last time a message from the user gained a point](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L263-L265)
 * [the user's current level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L266-L268)
-* [wwhether or not to show the user's points publicly](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L269-L271)
+* [whether or not to show the user's points publicly](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L269-L271)
 * [the number of times an attempt has been made to update a user's details](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L272-L275)
 
 ###### User Image
@@ -395,7 +395,7 @@ Given all that, the data that is needed is stored in 2 places: the database and 
 #### Data Initialization
 ##### Level Data
 ###### Fresh DB
-When someone is spinning up WALL_E on their own discord guild, the system needs to be able to import the level data into both the cache and database [asuming it's a fresh DB], which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L108-L119).
+When someone is spinning up WALL_E on their own discord guild, the system needs to be able to import the level data into both the cache and database [assuming it's a fresh DB], which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L108-L119).
 
 Although if you setup your WALL_E instance using the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh), then that script [automatically loads the Levels into the database](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L78) so most times, the [existing DB](#an-existing-db) section is what will be executed.
 
@@ -427,7 +427,7 @@ Any discord guild has 2 kinds of users: lurkers and actives.
 ###### Actives
 I wanted to be able to never miss any recent updates for a user [name, nickname, avatar image, etc]. Even if I make a push to WALL_E and therefore the bot goes down for about 3-4 minutes. Hence [`wall_e_member_update_listener`](https://github.com/CSSS/wall_e_member_update_listener) was born which is always connected and records each user that has updated their info as needing to have their info in the database updated.
 
-Once `wall_e_member_update_listener` marks a user as needing an update, [`process_leveling_profile_data_for_active_users`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L571-L597), wil get the list of users that need to be update and updates them.
+Once `wall_e_member_update_listener` marks a user as needing an update, [`process_leveling_profile_data_for_active_users`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L571-L597), will get the list of users that need to be update and updates them.
 
 ###### Lurkers
 
@@ -435,7 +435,7 @@ On the rare off-chance that either the update for an active was missed *or* a lu
 
 ###### Bucket Numbers
 
-So instead of updating all 7000+ users in one go, I had to find a way to divide them into smaller update groups. and since the CDN links [the link to the user avatar images that are stored on discord] expire every 2 weeks, I had to make sure that all users have their avatar image link updated everytime the current CDN link expires. and since I wanted to do the update once an hour, that means doing an update once every 14 * 24 == 336  hours. which means 336 buckets.
+So instead of updating all 7000+ users in one go, I had to find a way to divide them into smaller update groups. and since the CDN links [the link to the user avatar images that are stored on discord] expire every 2 weeks, I had to make sure that all users have their avatar image link updated every-time the current CDN link expires. and since I wanted to do the update once an hour, that means doing an update once every 14 * 24 == 336  hours. which means 336 buckets.
 
 So if a new user appear in the DB without a bucket_number, [this function](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L516-L569) determine which bucket number currently has the lowest number of users and assigns that bucket number to the user.
 
@@ -461,7 +461,7 @@ Allows a user to make their level publicly available for both the `.ranks` as we
 
 
 ### Misc Commands
-Nothing particulary special about this cog. Just a smattering of miscelanious commands that the CSSS Discord Guild happens to find useful.
+Nothing particularly special about this cog. Just a smattering of miscellaneous commands that the CSSS Discord Guild happens to find useful.
 
 If you want to know what commands it has, I suggest just doing `.help Misc` on discord to be honest.
 
@@ -478,7 +478,7 @@ To do this it has 4 parts:
 * [`get_messages`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L81-L110): the background task that runs every 2 seconds to see if there are any reminders whose time has come to be sent to the reminder channel and be subsequently deleted from the database.'
 
 ### Role Commands
-As you may have noticed, discord roles are used extensively by the CSSS discord guild, both to get access to things [via roles that beging with a Capital letter] as well as roles that users can assign to themselves [that beginw ith a lowercase letter] for a variety of reason.
+As you may have noticed, discord roles are used extensively by the CSSS discord guild, both to get access to things [via roles that begin with a Capital letter] as well as roles that users can assign to themselves [that begin with a lowercase letter] for a variety of reason.
 
 As such, her are the following commands that users can use to interact with the lower-case roles:
 * [`newrole`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L192-L234): to create a new lower-case role
@@ -492,9 +492,9 @@ As such, her are the following commands that users can use to interact with the 
 
 #### Why do functions like `send_message_to_user_or_bot_channel` exist?
 
-To provide some context, the rule for the role-related commands has always been to use them only in the channel `bot-commands-and-misc` channel to cut down on the amount of spam-like messages that can pollute the other channels [someone removing 4 roles from themselves is alot of back and forth and can pollute a channel and is not really relevant to anyone else].
+To provide some context, the rule for the role-related commands has always been to use them only in the channel `bot-commands-and-misc` channel to cut down on the amount of spam-like messages that can pollute the other channels [someone removing 4 roles from themselves is a lot of back and forth and can pollute a channel and is not really relevant to anyone else].
 
-So, one of the biggest complaints in the CSSS discord guild around role management was that at the start of every semester, there would be a big increase in the number of people not following that rule and the moderators had gotten tired of contiously reminding folks about it, essentially putting the guild in a place where the rules are technically not enforced.
+So, one of the biggest complaints in the CSSS discord guild around role management was that at the start of every semester, there would be a big increase in the number of people not following that rule and the moderators had gotten tired of continuously reminding folks about it, essentially putting the guild in a place where the rules are technically not enforced.
 
 As such, I created a PR in [2020](https://github.com/CSSS/wall_e/pull/316) that provided logic that has grown to become the following as of writing this:
 
@@ -504,13 +504,40 @@ What that function does it to look at the context of the response and determine 
 
 Or if the response is not marked for deletion then the bot will first try to DM the user the response after deleting the invoking message and if that doesn't work [for reasons like maybe the user has disabled DMs] then the message will have the user tag and is sent on `bot-commands-and-misc` channel.
 
-#### Listeners
+#### Auto-complete menu creation
+As you may notice, quite a number of the slash commands for the role cog have an auto-complete menu. That was done to attempt to make it less of a occurrence for users to enter the wrong input into the commands.
 
-* Regular polling to update role cache if change detected to roles
-* How assignable roles are loaded for the auto-complete function
-* How assigned roles are loaded for the auto-complete function
-* How empty roles are loaded for the auto-complete function
-* How non-empty roles are loaded for the auto-complete function
-* How the commands are limited to just the #bot-commands-and-misc
+However, that also had a certain limitation. The main one being that the function called by the auto-complete mechanism [can take only 3 seconds before a time-out essentially occurs](https://github.com/Rapptz/discord.py/issues/9620)
 
-### [SFU Commands](https://github.com/CSSS/wall_e/wiki/SFU-Commands)
+Which caused competing interests. when someone is calling `/iam`, the preference is for the [auto-complete function](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/autocomplete/role_commands_choices.py#L21) to interact directly with the `interaction` parameter to be sure that the roles that are being used to populate the menu are the latest.
+
+But if we have *a lot* of roles, that can result in the function taking more then 3 seconds as it has to iterate through all the roles [and the API calls necessary to get them] and convert them to [a list of string](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/autocomplete/role_commands_choices.py#L17).
+
+So, the object was
+1. make sure to be working with the latest list of roles
+2. complete the logic in <= 3 seconds.
+
+So to satisfy the second restriction, there is no choice but to loosen the first requirements.
+
+Which is what lead to the creation of the these 2 class variables: [`lowercase_roles` and `roles_with_members`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L25-L26)
+
+And the creation for those variable also lead to the need for a way to regularly update them:
+
+##### Listeners
+###### Listen for change to role memberships:
+ * [`on_raw_member_remove`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L87-L91)
+ * [`on_member_update`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L93-L97):
+ * [`on_member_ban`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L99-L103)
+###### Listen for change to roles themselves:
+ * [`on_guild_role_create`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L105-L109)
+ * [`on_guild_role_delete`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L111-L115)
+ * [`on_guild_role_update`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L117-L121)
+
+The above listeners all just set `role_change_detected` which is used by the [`update_roles_cache`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L123-L144) background task that is responsible for updating [`lowercase_roles` and `roles_with_members`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L25-L26)
+
+users also have the ability to manually update the [`lowercase_roles` and `roles_with_members`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L25-L26) with [`sync_roles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L146-L190) command in the case that there is a role that is not yet appearing in the auto-complete just cause the `update_roles_cache` function has not run yet.
+
+### SFU Commands
+Like Misc cog, nothing particularly special about this cog. Just a smattering of miscellaneous commands that the CSSS Discord Guild happens to find useful for interacting with the SFU API.
+
+If you want to know what commands it has, I suggest just doing `.help SFU` on discord to be honest.
