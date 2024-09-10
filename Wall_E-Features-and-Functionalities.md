@@ -69,10 +69,11 @@
         - [ranks](#ranks)
         - [hide_xp](#hide_xp)
         - [show_xp](#show_xp)
-    - [Misc Commands]()
-    - [Moderation Commands]()
-    - [Reminder Commands]()
-    - [Role Commands]()
+    - [Misc Commands](#misc-commands)
+    - [Moderation Commands](#moderation-commands)
+    - [Reminder Commands](#reminder-commands)
+    - [Role Commands](#role-commands)
+      - [Why do functions like `send_message_to_user_or_bot_channel` exist?](#why-do-functions-like-send_message_to_user_or_bot_channel-exist)
     - [SFU Commands]()
 
 
@@ -489,7 +490,7 @@ As such, her are the following commands that users can use to interact with the 
 * [`Roles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L565-L610): to get a list of non-self assignable [upper-case] roles
 * [`purgeroles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L612-L699): command executed by users with certain privileges that can delete all empty lower-case roles
 
-#### Why do functions like `send_message_to_user_or_bot_channel` exit?
+#### Why do functions like `send_message_to_user_or_bot_channel` exist?
 
 To provide some context, the rule for the role-related commands has always been to use them only in the channel `bot-commands-and-misc` channel to cut down on the amount of spam-like messages that can pollute the other channels [someone removing 4 roles from themselves is alot of back and forth and can pollute a channel and is not really relevant to anyone else].
 
