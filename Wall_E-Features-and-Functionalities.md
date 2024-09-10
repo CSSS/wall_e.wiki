@@ -430,7 +430,7 @@ Once `wall_e_member_update_listener` marks a user as needing an update, [`proces
 
 ###### Lurkers
 
-On the rare off-chance that either a lurker had their info updated *or* the update for an active was missed, I also implement a function that runs in the background [[`process_leveling_profile_data_for_lurkers`]](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L472-L514). Since it had to make sure all users get their profile checked on a consistent basis outside of the active schedule, I decided that I would need to determine how many users to update in an hour since it'd be a terrible idea to update all 7000+ users in one go.
+On the rare off-chance that either the update for an active was missed *or* a lurker had their info updated, I also implement a function that runs in the background [[`process_leveling_profile_data_for_lurkers`]](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L472-L514). Since it had to make sure all users get their profile checked on a consistent basis outside of the active schedule, I decided that I would need to determine how many users to update in an hour since it'd be a terrible idea to update all 7000+ users in one go.
 
 ###### Bucket Numbers
 
