@@ -41,7 +41,7 @@
     - [Help Command](#help-command)
       - [Why are the help command embed messages being saved to the DB?](#why-are-the-help-command-embed-messages-being-saved-to-the-db)
     - [Here Command](#here-command)
-    - [Leveling Features and Commands](#leveling-commands-and-features)
+    - [Leveling](#leveling)
       - [Data Management](#data-management)
         - [Level](#level)
         - [User Point](#userpoint)
@@ -356,7 +356,7 @@ As you can see in the last line of every command I reference above, I am saving 
 Explanation for why this command exists [here](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/here.py#L1-L3)
 
 
-### [Leveling Commands and Features](https://github.com/CSSS/wall_e/wiki/Leveling-Commands-and-Features)
+### Leveling
 
 the CSSS Discord Guild used to have the MEE6 bot and was very much into its [Leaderboard component](https://wiki.mee6.xyz/en/features/leaderboard).
 
