@@ -438,7 +438,7 @@ So instead of updating all 7000+ users in one go, I had to find a way to divide 
 
 So if a new user appear in the DB without a bucket_number, [this function](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L516-L569) determine which bucket number currently has the lowest number of users and assigns that bucket number to the user.
 
-With that bucket_number set, `process_leveling_profile_data_for_lurkers` get the latest bucket_number via `ProfileBucketInProgress`, uses that to get the next batch of users to update and iterate through them to see if any of them need an update.
+With that bucket_number set, [`process_leveling_profile_data_for_lurkers`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L472-L514) get the latest bucket_number via [`ProfileBucketInProgress`](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L202-L223), uses that to get the next batch of users to update and iterate through them to see if any of them need an update.
 
 #### Commands
 ##### set_level_name
