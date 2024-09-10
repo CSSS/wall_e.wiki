@@ -459,14 +459,52 @@ Allows a user to hide their level from both the `.ranks` as well as when `.rank`
 Allows a user to make their level publicly available for both the `.ranks` as well as when `.rank` is called called on them by another user.
 
 
-### [Misc Commands](https://github.com/CSSS/wall_e/wiki/Misc-Commands)
+### Misc Commands
+Nothing particulary special about this cog. Just a smattering of miscelanious commands that the CSSS Discord Guild happens to find useful.
 
-### [Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
+If you want to know what commands it has, I suggest just doing `.help Misc` on discord to be honest.
 
-### [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
-* Regular polling to see if time has come to surface a reminder
+### Moderation Commands
+Despite it's name of "moderation" command, this cog is only *some* of the commands that moderators have at their disposal, in addition to the above details [ban](#ban-features-and-commands) commands. And unlike the ban cog which takes decisive action against users, all this cog does is effectively just make it easy to post RED-colored embed messages to get the attention of edgey/disruptive users and let them know they are about to be censored.
 
-### [Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
+### Reminder Commands
+as the name suggests, this command allows users to store reminders for themselves in the WALL_e database.
+To do this it has 4 parts:
+* [`remindmein`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L112-L209): the command that parses a reminder prompt and attempts to save it in the database.
+* [`showreminders`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L211-L263): the command that allows users to see all their current reminders [aka reminders whose deadline has not come yet]
+* [`deletereminder`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L265-L322): command that users can use to delete a reminder they have set.
+* [`get_reminders_channel`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L61-L79): a function that is run when the bot connect to the discord gateway that takes care of getting the channel where all reminders will be sent on.
+* [`get_messages`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L81-L110): the background task that runs every 2 seconds to see if there are any reminders whose time has come to be sent to the reminder channel and be subsequently deleted from the database.'
+
+### Role Commands
+As you may have noticed, discord roles are used extensively by the CSSS discord guild, both to get access to things [via roles that beging with a Capital letter] as well as roles that users can assign to themselves [that beginw ith a lowercase letter] for a variety of reason.
+
+As such, her are the following commands that users can use to interact with the lower-case roles:
+* [`newrole`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L192-L234): to create a new lower-case role
+* [`deleterole`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L236-L291): to delete an empty role
+* [`iam`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L293-L359): to assign oneself to a lower-case role
+* [`iamn`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L361-L424): to remove oneself from a lower-case role
+* [`whois`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L426-L513): to get a list of folks in a role
+* [`roles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L515-L563): to get a list of assignable [lower-case] roles
+* [`Roles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L565-L610): to get a list of non-self assignable [upper-case] roles
+* [`purgeroles`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L612-L699): command executed by users with certain privileges that can delete all empty lower-case roles
+
+#### Why do functions like `send_message_to_user_or_bot_channel` exit?
+
+To provide some context, the rule for the role-related commands has always been to use them only in the channel `bot-commands-and-misc` channel to cut down on the amount of spam-like messages that can pollute the other channels [someone removing 4 roles from themselves is alot of back and forth and can pollute a channel and is not really relevant to anyone else].
+
+So, one of the biggest complaints in the CSSS discord guild around role management was that at the start of every semester, there would be a big increase in the number of people not following that rule and the moderators had gotten tired of contiously reminding folks about it, essentially putting the guild in a place where the rules are technically not enforced.
+
+As such, I created a PR in [2020](https://github.com/CSSS/wall_e/pull/316) that provided logic that has grown to become the following as of writing this:
+
+When a command wants to reply to a user, the command will almost never directly respond, but will instead use `send_message_to_user_or_bot_channel`
+
+What that function does it to look at the context of the response and determine if the user invoked the command from the `bot-commands-and-misc` channel [in which case, the original message can simply be responded to], or if it came from another channel and the response is marked by the code as needing to be deleted, then the original message is deleted after the user receives a response via the original channel. 
+
+Or if the response is not marked for deletion then the bot will first try to DM the user the response after deleting the invoking message and if that doesn't work [for reasons like maybe the user has disabled DMs] then the message will have the user tag and is sent on `bot-commands-and-misc` channel.
+
+#### Listeners
+
 * Regular polling to update role cache if change detected to roles
 * How assignable roles are loaded for the auto-complete function
 * How assigned roles are loaded for the auto-complete function
