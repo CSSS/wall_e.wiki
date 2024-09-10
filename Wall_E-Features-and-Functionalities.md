@@ -362,7 +362,7 @@ the CSSS Discord Guild used to have the MEE6 bot and was very much into its [Lea
 
 However, there was a common desire to get rid of MEE6 and bring that functionality to WALL_E.
 
-This required the following functions:
+This required the following logic:
 
 #### Data Management
 there are 2 different kinds of data that WALL_E keeps track of for the Leveling Cog.
