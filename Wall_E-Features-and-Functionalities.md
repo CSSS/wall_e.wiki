@@ -396,7 +396,7 @@ Given all that, the data that is needed is stored in 2 places: the database and 
 ###### Fresh DB
 When someone is spinning up WALL_E on their own discord guild, the system needs to be able to import the level data into both the cache and database [asuming it's a fresh DB], which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L108-L119).
 
-Although if you setup your WALL_E instance using the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh), then that script [automatically loads the Levels into the database](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L78) so most times, the [existing DB] section is what will be executed.
+Although if you setup your WALL_E instance using the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh), then that script [automatically loads the Levels into the database](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L78) so most times, the [existing DB](#an-existing-db) section is what will be executed.
 
 ###### An Existing DB
 if the DB is already up and has the necessary XP levels, then the code has to load the levels into the cache, which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L104-L106)
