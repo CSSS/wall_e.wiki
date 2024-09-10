@@ -368,7 +368,6 @@ This required the following logic:
 there are 2 different kinds of data that WALL_E keeps track of for the Leveling Cog.
 ##### Level
 * [the level number](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L569-L571)
-* [the associated discord role name](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L584-L588)
 * [total number of points required to reach the level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L572-L574)
 * [the number of points needed to progress from the curent level to the next level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L576C5-L578)
 * [the ID and name of the discord role associated with the XP level to assign to users at that XP level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L580-L588)
