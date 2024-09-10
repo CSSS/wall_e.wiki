@@ -415,7 +415,7 @@ Again, the cache is populated [here](https://github.com/CSSS/wall_e/blob/af6cb03
 [on_message](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L170-L221) listens for each message that is sent on the guild and does the necessary logic for bumping a user's info/points if necessary.
 
 ##### When user re-joins the guild
-Since a user discord roles get reset when they leave and then join the guild again, the function [`assign_roles_and_member_join`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L408-L470) ensures that is it a valid user and then gives them the discord roles that map to their XP levels again
+Since a user discord roles get reset when they leave and then join the guild again, the function [`assign_roles_and_member_join`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L408-L470) ensures that [if it is a valid user], it gives them the discord roles that map to their XP levels again
 
 ##### Verification of Discord XP Level Roles
 everyday at around 5 am, there is a recurring task that ensures each level with a name exists and is updated with a new name [if need be] and has the right users has the right users: https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L223-L275
