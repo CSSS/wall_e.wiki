@@ -2,4 +2,3 @@
  - [Wall_E Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Wall_E-Features-and-Functionalities) [FINISHED]
  - [Working on WALL_E](https://github.com/CSSS/wall_e/wiki/Working-on-WALL_E) [FINISHED]
  - [wall_e PROD infrastructure](https://github.com/CSSS/wall_e/wiki/wall_e-PROD-infrastructure)
- - [wall_e PROD infrastructure](https://github.com/CSSS/wall_e/wiki/wall_e-PROD-infrastructure)
