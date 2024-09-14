@@ -1,4 +1,5 @@
  - [Short Summary](#short-summary)
+   - [Deployment](#deployment)
    - [F.A.Q.s](#faqs)
       - [What is Docker?](#what-is-docker)
       - [What is Jenkins?](#what-is-jenkins)
@@ -19,7 +20,10 @@
 
 # Short Summary
 
+## Deployment
+
 https://app.diagrams.net/?title=CI%2FCD%20overview.drawio#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1OxuF7COIW2cfzw1O-3_BEOtImRTXD9QI%26export%3Ddownload
+
 
 When there is a push to the master branch of WALL_E repo or a PR is merged, that commit is pushed to the [Jenkins wall_e job](https://jenkins.sfucsss.org/view/2.%20wall_e/job/wall-e-validate-and-deploy/), which will automatically [validate the code's formatting](https://github.com/CSSS/wall_e/tree/master/CI/validate_and_deploy/1_validate) before the Jenkins job [packages and deploys](https://github.com/CSSS/wall_e/tree/master/CI/validate_and_deploy/2_deploy/server_scripts) the WALL_E code into a docker container that sets up and runs the bot.
 
