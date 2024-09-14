@@ -100,3 +100,6 @@ the [API](https://github.com/CSSS/wall_e_api) that provides the data for https:/
 ## PRODUCTION_MASTER_member_update_listener
 
 Background for [PRODUCTION_MASTER_member_update_listener](https://github.com/CSSS/wall_e/wiki/Wall_E-Features-and-Functionalities#actives)
+
+## wall_e_models
+
