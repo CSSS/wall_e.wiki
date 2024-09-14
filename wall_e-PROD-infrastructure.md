@@ -4,7 +4,7 @@
       - [What is Jenkins?](#what-is-jenkins)
       - [What is our Pipeline/Workflow on Jenkins?](#what-is-our-pipelineworkflow-on-jenkins)
       - [What are the Jenkins Tasks for WALL_E?](#what-are-the-jenkins-tasks-for-wall_e)
-      - [How do I update the Bot Token?](#how-do-i-update-the-bot-token)
+      - [How do I update the credentials?](#how-do-i-update-the-credentials)
       - [How do I restart the bot?](#how-do-i-restart-the-bot)
       - [How do I view the Jenkins output?](#how-do-i-view-the-jenkins-output)
  - [Advanced](#advanced)
@@ -75,7 +75,7 @@ Those 2 added **significantly** to the build time. It went from taking about 5-1
 
 And obviously having a developer wait 40+ minutes after each push to see if it worked on the guild [this was back when we had a staging guild] is horrible UI.
 
-So my solution to this was to create an additional docker image between `python:3.8.5-alpine` and the production wall_e image that is built at push.
+So my solution to this was to create an additional docker image between `python:3.9.20-alpine` and the production wall_e image that is built at push.
 
 Thus `sfucsssorg/wall_e_python` was born.
 
@@ -96,4 +96,3 @@ the [API](https://github.com/CSSS/wall_e_api) that provides the data for https:/
 ## PRODUCTION_MASTER_member_update_listener
 
 Background for [PRODUCTION_MASTER_member_update_listener](https://github.com/CSSS/wall_e/wiki/Wall_E-Features-and-Functionalities#actives)
-
