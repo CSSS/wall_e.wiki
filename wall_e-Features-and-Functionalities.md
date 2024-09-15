@@ -29,11 +29,11 @@
         - [announce](#announce)
         - [sync](#sync)
     - [Ban Features and Commands](#ban-features-and-commands)
-      - [Why is there a WALL_E ban system?](#why-is-there-a-wall_e-ban-system)
+      - [Why is there a wall_e ban system?](#why-is-there-a-wall_e-ban-system)
       - [How bans are recorded](#how-bans-are-recorded)
       - [Loading the ban list](#loading-the-ban-list)
       - [Prevent returning banned members from joining](#prevent-returning-banned-members-from-joining)
-      - [Converting discord ban to WALL_E ban](#converting-discord-ban-to-wall_e-ban)
+      - [Converting discord ban to wall_e ban](#converting-discord-ban-to-wall_e-ban)
       - [Deleting the messages from a banned user](#deleting-the-messages-from-a-banned-user)
       - [How auto-complete shows the banned users](#how-auto-complete-shows-the-banned-users)
       - [How a user is unbanned](#how-a-user-is-unbanned)
@@ -104,7 +104,7 @@ https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wal
 As you may have noticed, help messages auto-delete after a period of time. I implemented this auto-delete as there's really no reason for them to stick around after the user has learnt what they need to learn and pollute the channel.
 
 There were 2 ways to implement the auto-delete.
- 1. use the python `sleep` command to wait a period of time and then delete within the same function that sends off the help message. This would have been done right after the function that returns the `msg` variable in pieces of [code like this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56) [there are multiple instances of that kind of logic in that file]. It would have replaced the code that starts with `await HelpMessage.insert_record(`. There is one problem with this approach however, and that is that if someone called the help command and then before the delete kicks in, if WALL_E is restarted for any reason, then the help message will be left behind and someone has to manually go in there and delete it. To address this problem, I went with option 2.
+ 1. use the python `sleep` command to wait a period of time and then delete within the same function that sends off the help message. This would have been done right after the function that returns the `msg` variable in pieces of [code like this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56) [there are multiple instances of that kind of logic in that file]. It would have replaced the code that starts with `await HelpMessage.insert_record(`. There is one problem with this approach however, and that is that if someone called the help command and then before the delete kicks in, if wall_e is restarted for any reason, then the help message will be left behind and someone has to manually go in there and delete it. To address this problem, I went with option 2.
  1. A way to address being able to delete an existing help message even after a restart is to persist the details of the help message. And this is where the database comes in. As you can see from the code block [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56), I save the necessary details about the help message to the database. The `message_id` and `channel_id` are necessary for actually deleting the message. `time_created` is necessary to know when to delete the message. `channel_name` is really just in case debugging was ever needed.  
   
 **How does the help message actually get deleted?**  
@@ -140,7 +140,7 @@ the default error handlers are [overwritten](https://github.com/CSSS/wall_e/blob
 This gives us the option to handle some errors more gracefully, like send the user a message back on discord with details of the error so they know how to correctly call a command or allows us to just [log](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L115-L117) the error and move on. Or if all else fails and an unexpected and unknown exception is encountered, then the full [stack-trace is printed](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L169-L183)
 
 ### How Errors are Reported on Github
-In addition to uploading errors to discord, I also had the bot create [issues on the WALL_E GitHub repo](https://github.com/CSSS/wall_e/issues). why?
+In addition to uploading errors to discord, I also had the bot create [issues on the wall_e GitHub repo](https://github.com/CSSS/wall_e/issues). why?
  1. better error tracking
  1. I personally go to discord maybe once a week and if it's only reported there, I'd be rather late in fixing it.
 
@@ -169,11 +169,11 @@ If the up arrow is detected, that function will delete all the messages in the c
 
 ## Config Variables
 
-Like any respectable code-base, WALL_E has a need for config variables that dictate anything from the names of the channels to use for certain purposes to the database connection.
+Like any respectable code-base, wall_e has a need for config variables that dictate anything from the names of the channels to use for certain purposes to the database connection.
 
-You can see the list of config variables that WALL_E pulls in the [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini)
+You can see the list of config variables that wall_e pulls in the [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini)
 
-the WALL_e code-base configuration variable setup is configured to use the following concepts:
+the wall_e code-base configuration variable setup is configured to use the following concepts:
 
  1. [INI file](https://en.wikipedia.org/wiki/INI_file)
  1. [Environment variable](https://en.wikipedia.org/wiki/Environment_variable)
@@ -182,13 +182,13 @@ the WALL_e code-base configuration variable setup is configured to use the follo
 
 ### What is `WallEConfig`?
 
-the [class](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py) that handles the setup and initialization of the configuration variables that WALL_E needs.
+the [class](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py) that handles the setup and initialization of the configuration variables that wall_e needs.
 
 ### Where/how is `WallEConfig` used?
 
 The first piece of logic that uses the `WallEConfig` logic is actually the script that [sets up the Django connection](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/django_settings.py#L6). It needs the environment variable to get the necessary credentials for setting up a connection to the database.
 
-Right after the Django connection is established, then WALL_e [itself](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/utilities/global_vars.py#L14) uses the `WallEConfig` logic. That `wall_e_config` is used in multiple files and classes as it's the entry-point to getting the value of a config variables from inside the code.
+Right after the Django connection is established, then wall_e [itself](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/utilities/global_vars.py#L14) uses the `WallEConfig` logic. That `wall_e_config` is used in multiple files and classes as it's the entry-point to getting the value of a config variables from inside the code.
 
 ### How does `WallEConfig` set the variables?
 
@@ -203,14 +203,14 @@ If any of the values it read from the `.ini` have a corresponding environment en
 #### How the environment variable get set?
 As you may notice, [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini) contains no actual values.
 
-This is because I wanted the `.local.ini` to be a representative only of the possible variables that WALL_E will read. Not an indicator of the values themselves. This was done for a two-fold reason:
+This is because I wanted the `.local.ini` to be a representative only of the possible variables that wall_e will read. Not an indicator of the values themselves. This was done for a two-fold reason:
 
- 1. I found myself often changing the values of certain variables that WALL_E would need to read via configuration and given that `local.ini` is a file in the repo, I didn't like have to constantly mess with git as I changed the values
+ 1. I found myself often changing the values of certain variables that wall_e would need to read via configuration and given that `local.ini` is a file in the repo, I didn't like have to constantly mess with git as I changed the values
  1. I wanted to give fellow developers the freedom to set the variables to whatever they wanted and not have to be defaulted to the values I prefer.
 
 As such, how the values are read is:
  1. an `.env` file is created by the [.run_walle.py](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L427-L445) at the [following location](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L11) with the necessary variables
- 1. Then when running WALL_E in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
+ 1. Then when running wall_e in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
 
 ## Helper Commands/Classes
 
@@ -288,12 +288,12 @@ allows the `Bot_manager` to be able to create a graph that can help illustrate c
 
 ### [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
 
-#### Why is there a WALL_E ban system?
+#### Why is there a wall_e ban system?
 Because discord, in their infinite wisedom [🙄] decided that a discord ban **has** to also ban the I.P associated with the user being banned. This does not work for us because the students on rez all share the same public IP cause that's how [NAT](https://en.wikipedia.org/wiki/Network_address_translation) works so we had to implement a custom ban so that we have a way to ban just that user and not take any action against their I.P.
 
 #### How bans are recorded
 bans are recorded in 2 ways:
-1. all bans are saved in the database for ensuring persistence via the long-term storage even after WALL_e is restarted.
+1. all bans are saved in the database for ensuring persistence via the long-term storage even after wall_e is restarted.
 1. `ban_list` is a dictionary that provides a faster way to access the list. It's basically the cache of the list of banned users in the database.
 
 
@@ -310,8 +310,8 @@ The value is only needed for the [auto-complete menu used by the `bans` command]
 #### Prevent returning banned members from joining
 there is a [`watchdog`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/ban.py#L94-L127) function that is called whenever the bot detects a signal that is sent when a member joins the guild that makes sure that if the "new" member is just a banned member, then they are kicked.
 
-#### Converting discord ban to WALL_E ban
-When the WALL_e ban mechanism was created, there was **a lot** of discord bans so there was a need to automate the migration. hence the [`convertbans`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/ban.py#L562-L646) command was born. And it's also a command that is not really useful after the initial transfer is complete but no reason to delete it 🤷🏿‍♀️ 
+#### Converting discord ban to wall_e ban
+When the wall_e ban mechanism was created, there was **a lot** of discord bans so there was a need to automate the migration. hence the [`convertbans`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/ban.py#L562-L646) command was born. And it's also a command that is not really useful after the initial transfer is complete but no reason to delete it 🤷🏿‍♀️ 
 
 After the `convertbans` is run, the discord ban still exists.  
 Which is why, if you want to wipe the discord ban completely, you need to also run [`purgebans`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/ban.py#L648-L680) to complete the migration.
@@ -365,12 +365,12 @@ Explanation for why this command exists [here](https://github.com/CSSS/wall_e/bl
 
 the CSSS Discord Guild used to have the MEE6 bot and was very much into its [Leaderboard component](https://wiki.mee6.xyz/en/features/leaderboard).
 
-However, there was a common desire to get rid of MEE6 and bring that functionality to WALL_E.
+However, there was a common desire to get rid of MEE6 and bring that functionality to wall_e.
 
 This required the following logic:
 
 #### Data Management
-there are 2 different kinds of data that WALL_E keeps track of for the Leveling Cog.
+there are 2 different kinds of data that wall_e keeps track of for the Leveling Cog.
 ##### Level
 * [the level number](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L569-L571)
 * [total number of points required to reach the level](https://github.com/CSSS/wall_e_models/blob/3e9cbbe507299bd06dae1356111350b6d52487bd/wall_e_models/models.py#L572-L574)
@@ -399,16 +399,16 @@ Given all that, the data that is needed is stored in 2 places: the database and 
 #### Data Initialization
 ##### Level Data
 ###### Fresh DB
-When someone is spinning up WALL_E on their own discord guild, the system needs to be able to import the level data into both the cache and database [assuming it's a fresh DB], which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L108-L119).
+When someone is spinning up wall_e on their own discord guild, the system needs to be able to import the level data into both the cache and database [assuming it's a fresh DB], which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L108-L119).
 
-Although if you setup your WALL_E instance using the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh), then that script [automatically loads the Levels into the database](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L78) so most times, the [existing DB](#an-existing-db) section is what will be executed.
+Although if you setup your wall_e instance using the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh), then that script [automatically loads the Levels into the database](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L78) so most times, the [existing DB](#an-existing-db) section is what will be executed.
 
 ###### An Existing DB
 if the DB is already up and has the necessary XP levels, then the code has to load the levels into the cache, which is the purpose of [this conditional](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L104-L106)
 
 ##### User Data
 ###### Fresh DB
-when spinning up WALL_E, the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh) script also [loads the user points](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L81) into the database.
+when spinning up wall_e, the [run_walle.sh](https://github.com/CSSS/wall_e/blob/master/run_walle.sh) script also [loads the user points](https://github.com/CSSS/wall_e/blob/master/run_walle.sh#L81) into the database.
 And the cache is populated [here](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L121)
 
 ###### An Existing DB
@@ -429,7 +429,7 @@ everyday at around 5 am, there is a recurring task that ensures each level with 
 Any discord guild has 2 kinds of users: lurkers and actives.
 
 ###### Actives
-I wanted to be able to never miss any recent updates for a user [name, nickname, avatar image, etc]. Even if I make a push to WALL_E and therefore the bot goes down for about 3-4 minutes. Hence [`wall_e_member_update_listener`](https://github.com/CSSS/wall_e_member_update_listener) was born which is always connected and records each user that has updated their info as needing to have their info in the database updated.
+I wanted to be able to never miss any recent updates for a user [name, nickname, avatar image, etc]. Even if I make a push to wall_e and therefore the bot goes down for about 3-4 minutes. Hence [`wall_e_member_update_listener`](https://github.com/CSSS/wall_e_member_update_listener) was born which is always connected and records each user that has updated their info as needing to have their info in the database updated.
 
 Once `wall_e_member_update_listener` marks a user as needing an update, [`process_leveling_profile_data_for_active_users`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/leveling.py#L571-L597), will get the list of users that need to be update and updates them.
 
@@ -473,7 +473,7 @@ If you want to know what commands it has, I suggest just doing `.help Misc` on d
 Despite it's name of "moderation" command, this cog is only *some* of the commands that moderators have at their disposal, in addition to the above details [ban](#ban-features-and-commands) commands. And unlike the ban cog which takes decisive action against users, all this cog does is effectively just make it easy to post RED-colored embed messages to get the attention of edgey/disruptive users and let them know they are about to be censored.
 
 ### Reminder Commands
-as the name suggests, this command allows users to store reminders for themselves in the WALL_e database.
+as the name suggests, this command allows users to store reminders for themselves in the wall_e database.
 To do this it has 4 parts:
 * [`remindmein`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L112-L209): the command that parses a reminder prompt and attempts to save it in the database.
 * [`showreminders`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L211-L263): the command that allows users to see all their current reminders [aka reminders whose deadline has not come yet]
