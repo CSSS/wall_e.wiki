@@ -38,17 +38,17 @@ I **strongly** recommend using [PyCharm](https://www.jetbrains.com/pycharm/downl
 ### Setting up Interpreter
 Once you have opened the repo in PyCharm, You first need to setup the interpreter
 point it to the virtual environment you setup above.  
-![adding_new_interpreter_1](https://github.com/CSSS/wall_e/assets/14242088/43b1badb-6a12-401d-9c97-018f952f554c)
-![adding_new_interpreter_2](https://github.com/CSSS/wall_e/assets/14242088/7d07c7f4-6942-452d-beca-fe899f32058d)
-![adding_new_interpreter_3](https://github.com/CSSS/wall_e/assets/14242088/c741e054-700c-46d2-aad3-3f9fc61aa5cb)
+![adding_new_interpreter_1](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Setting_up_local_environment_for_repo/add_new_interpreter_1.png)
+![adding_new_interpreter_2](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Setting_up_local_environment_for_repo/add_new_interpreter_2.png)
+![adding_new_interpreter_3](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Setting_up_local_environment_for_repo/add_new_interpreter_3.png)
 
 
 ### Setting up `Run Configuration`
 
 You can do this by clicking on the small dropdown menu there [red box] and then clicking on `Edit Configuration` [blue box] and then fill in the fields that I have indicated in this screenshot as being important.
 point it to the virtual environment you setup above.  
-![create_configuration](https://github.com/CSSS/wall_e/assets/14242088/d3e2e11c-adf0-48e8-a74b-a765bc5e706f)
-![fill_in_run_configuration](https://github.com/CSSS/wall_e/assets/14242088/ad55cac1-9ea3-4673-bd45-93058972fc85)
+![create_configuration](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Setting_up_local_environment_for_repo/run_configuration_1.png)
+![fill_in_run_configuration](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Setting_up_local_environment_for_repo/run_configuration_2.png)
 1. Make sure to point the interpreter at what was set in the previous sections
 2. Select the `main.py` that is in the `wall_e` repo
 3. Set the working directory to the `wall_e` folder in the `wall_e` repo
