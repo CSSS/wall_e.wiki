@@ -96,12 +96,12 @@ If you want to clear a `_warn` or `_error` channel, you can do that with emoji r
 
 if you want to delete all the messages in the channel, you can just emoji react with `:arrow_up:` and that will trigger the [`reaction_detected`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/detect_reactions.py#L65C11-L65C28) function that was registered [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L51) to happen whenever an emoji reaction is detected to a message.
 
-![the up arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/up_arrow.png)
+![the up arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Misc_Features_and_Functionalities/up_arrow.png)
 If the up arrow is detected, that function will delete all the messages in the channel that the up arrow was detected, starting from the message that was reacted to and up in the conversation history. Any messages after the message with the reaction will be left.
 
 **However**, if you want to delete a stack-trace but not the ones above it, you need to first react to the top-most message to delete with the `:arrow_down:` emoji before using the `:arrow_up:`
 
-![the down arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/down_arrow.png)
+![the down arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Misc_Features_and_Functionalities/down_arrow.png)
 
 # Config Variables
 
@@ -146,7 +146,7 @@ This is because I wanted the `.local.ini` to be a representative only of the pos
 
 As such, how the values are read is:
  1. an `.env` file is created by the [.run_walle.py](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L427-L445) at the [following location](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L11) with the necessary variables
- 1. Then when running wall_e in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
+ 1. Then when running wall_e in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Misc_Features_and_Functionalities/specify_env_in_pycharm.png)
 
 # Helper Commands/Classes
 
