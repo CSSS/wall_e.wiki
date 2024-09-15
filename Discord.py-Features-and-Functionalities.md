@@ -30,7 +30,7 @@ With a text commands, how they are loaded is like this:
 
 As opposed to text commands where only your local bot has any idea what commands it has made available, slash commands are different, they have a `CommandTree` concept. How this shows itself is in 2 ways:
 
-![`CommandTree` in Debug Mode](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/commandtree.png)
+![`CommandTree` in Debug Mode](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Discord.py_Features_and_Functionalities/commandtree.png)
 
 
 ### Global Commands
@@ -41,7 +41,7 @@ When a slash command is synced to the global `CommandTree` [which will be explai
 In addition, there is a guild command. A guild command is a command that a bot has synced with a specific guild's `CommandTree`, it is not available on any other guild nor is it available in your personal DM with that bot.
 All of WALL_e's slash commands are guild command synced specifically to the CSSS Discord Guild, [this line](https://github.com/CSSS/wall_e/blob/231c24c625624af3d8359ce8beab4b76083f43c9/wall_e/utilities/wall_e_bot.py#L104) is what is making all the slash commands into guild commands.
 
-![Example of Synced Guild Commands](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/registered_guild_commands.png)
+![Example of Synced Guild Commands](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Discord.py_Features_and_Functionalities/registered_guild_commands.png)
 
 I made the decision to sync just to the guild and not also do global because I didn't have the time or patience to make sure all the commands are global compatible, meaning they can be invoked in DMs. Also, there was really no demand for that.
 
@@ -103,11 +103,11 @@ that you can run once the bot is up
 
 The introduction of slash commands brought with it the concept of [Interactions](https://discordpy.readthedocs.io/en/stable/interactions/api.html). This image below is a visual representation of an interaction. An interaction lasts the time it takes for a bot to respond to a message.
 
-![an interaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/interaction.png)
+![an interaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Discord.py_Features_and_Functionalities/interaction.png)
 
 The interaction brings with it the auto-complete menu in discord as you can see here.
 
-![auto-complete menu](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/auto_complete_menu.png)
+![auto-complete menu](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/Discord.py_Features_and_Functionalities/auto_complete_menu.png)
 
 ## Different Ways to Create Auto-Complete Menu
 
