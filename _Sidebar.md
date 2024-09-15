@@ -8,7 +8,7 @@
    - [Config Variables](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#config-variables)
    - [Helper Commands/Classes](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#helper-commandsclasses)
  - Commands
-   - [Administration Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#administration-commands)
+   - [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
    - [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#ban-features-and-commands)
    - [Health Check Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#health-check-commands)
    - [Help Command](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#help-command)
