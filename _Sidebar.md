@@ -13,7 +13,7 @@
    - [Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
    - [Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
    - [Here Command](https://github.com/CSSS/wall_e/wiki/Here-Command)
-   - [Leveling](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#leveling)
+   - [Leveling](https://github.com/CSSS/wall_e/wiki/Leveling)
    - [Misc Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#misc-commands)
    - [Moderation Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#moderation-commands)
    - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#reminder-commands)
