@@ -27,8 +27,8 @@ Please follow the format below when adding a new help message so that layout is 
     )
     async def command_name(self, ctx, *args):
 ```
-![](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/text_command_help_indicator.png)  
-![](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/text_command_argument_help_indicator.png)
+![](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/wall_e_discordpy_coding_tips/text_command_help_indicator.png)  
+![](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/wall_e_discordpy_coding_tips/text_command_argument_help_indicator.png)
 ## 1.2. Text Command Privilege Configurations
 ### Role Based Validation
 ```python
@@ -61,8 +61,8 @@ If the above examples don't provide a way for the sort of permission checking yo
     @app_commands.describe(argument_name="argument description")
     async def function_name(self, interaction: discord.Interaction, argument_name: str):
 ```
-![](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/slash_command_help_indicator.png)  
-![](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/slash_command_argument_help_indicator.png)
+![](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/wall_e_discordpy_coding_tips/slash_command_help_indicator.png)  
+![](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/wall_e_discordpy_coding_tips/slash_command_argument_help_indicator.png)
 ## 2.2. Slash Command Privilege Configurations
 ### Role Based Validation
 ```python
