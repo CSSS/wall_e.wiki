@@ -74,6 +74,10 @@
     - [Reminder Commands](#reminder-commands)
     - [Role Commands](#role-commands)
       - [Why do functions like `send_message_to_user_or_bot_channel` exist?](#why-do-functions-like-send_message_to_user_or_bot_channel-exist)
+      - [Auto-complete menu creation](#auto-complete-menu-creation)
+        - [Listeners](#listeners-1)
+          - [Listen for change to role memberships](#listen-for-change-to-role-memberships)
+          - [Listen for change to roles themselves](#listen-for-change-to-roles-themselves)
     - [SFU Commands]()
 
 
@@ -524,11 +528,11 @@ Which is what lead to the creation of the these 2 class variables: [`lowercase_r
 And the creation for those variable also lead to the need for a way to regularly update them:
 
 ##### Listeners
-###### Listen for change to role memberships:
+###### Listen for change to role memberships
  * [`on_raw_member_remove`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L87-L91)
  * [`on_member_update`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L93-L97):
  * [`on_member_ban`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L99-L103)
-###### Listen for change to roles themselves:
+###### Listen for change to roles themselves
  * [`on_guild_role_create`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L105-L109)
  * [`on_guild_role_delete`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L111-L115)
  * [`on_guild_role_update`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/role_commands.py#L117-L121)
