@@ -1,5 +1,4 @@
  - [Managing CSSS Discord Bots](https://github.com/CSSS/wall_e/wiki/Managing-CSSS-Discord-Bots)
- - [Becoming a Bot_manager/Bot_dev](https://github.com/CSSS/wall_e/wiki/7.-Becoming-a-Bot_manager-Bot_dev)
  - [Discord.py Features and Functionalities]()
  - [wall_e PROD infrastructure]()
  - [wall_e Features and Functionalities]()
