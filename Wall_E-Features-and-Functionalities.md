@@ -78,7 +78,7 @@
         - [Listeners](#listeners-1)
           - [Listen for change to role memberships](#listen-for-change-to-role-memberships)
           - [Listen for change to roles themselves](#listen-for-change-to-roles-themselves)
-    - [SFU Commands]()
+    - [SFU Commands](#sfu-commands)
 
 
 # Misc Functionalities
