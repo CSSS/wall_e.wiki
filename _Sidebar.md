@@ -16,7 +16,7 @@
    - [Leveling](https://github.com/CSSS/wall_e/wiki/Leveling)
    - [Misc Commands](https://github.com/CSSS/wall_e/wiki/Misc-Commands)
    - [Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
-   - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#reminder-commands)
+   - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
    - [Role Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#role-commands)
    - [SFU Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#sfu-commands)
  - [Working on wall_e](https://github.com/CSSS/wall_e/wiki/Working-on-wall_e)
