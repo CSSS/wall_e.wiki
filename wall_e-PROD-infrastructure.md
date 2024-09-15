@@ -54,7 +54,7 @@ as you can see from our [Jenkinsfile](https://github.com/CSSS/wall_e/blob/master
 [Click on `Console Output`](https://jenkins.sfucsss.org/view/2.%20wall_e/job/wall-e-api-validate-and-deploy/job/master/)
 
 
-![buttons to click to view output](https://github.com/CSSS/wall_e/blob/37f0920134d0a57843d2c2b0b92f083fb330babf/.documentation_pictures/software_engineering_and_process_document/console_output_instructions.png)
+![buttons to click to view output](https://raw.githubusercontent.com/CSSS/wall_e/master/.wiki/wall_e_PROD_infrastructure/console_output_instructions.png)
 
 # Advanced
 
