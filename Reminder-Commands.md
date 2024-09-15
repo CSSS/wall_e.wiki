@@ -1,0 +1,7 @@
+as the name suggests, this command allows users to store reminders for themselves in the wall_e database.
+To do this it has 4 parts:
+* [`remindmein`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L112-L209): the command that parses a reminder prompt and attempts to save it in the database.
+* [`showreminders`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L211-L263): the command that allows users to see all their current reminders [aka reminders whose deadline has not come yet]
+* [`deletereminder`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L265-L322): command that users can use to delete a reminder they have set.
+* [`get_reminders_channel`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L61-L79): a function that is run when the bot connect to the discord gateway that takes care of getting the channel where all reminders will be sent on.
+* [`get_messages`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions/reminders.py#L81-L110): the background task that runs every 2 seconds to see if there are any reminders whose time has come to be sent to the reminder channel and be subsequently deleted from the database.
