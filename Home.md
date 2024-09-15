@@ -1,4 +1,4 @@
- - [Reporting Issues for WALL_E](https://github.com/CSSS/wall_e/wiki/Reporting-Issues-for-WALL_E)
- - [Wall_E Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Wall_E-Features-and-Functionalities)
- - [Working on WALL_E](https://github.com/CSSS/wall_e/wiki/Working-on-WALL_E)
+ - [Reporting Issues for wall_e](https://github.com/CSSS/wall_e/wiki/Reporting-Issues-for-wall_e)
+ - [wall_e Features and Functionalities](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities)
+ - [Working on wall_e](https://github.com/CSSS/wall_e/wiki/Working-on-wall_e)
  - [wall_e PROD infrastructure](https://github.com/CSSS/wall_e/wiki/wall_e-PROD-infrastructure)
