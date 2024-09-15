@@ -11,7 +11,7 @@
    - [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
    - [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
    - [Health Check Commands](https://github.com/CSSS/wall_e/wiki/Health-Check-Commands)
-   - [Help Command](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#help-command)
+   - [Help Command](https://github.com/CSSS/wall_e/wiki/Help-Command)
    - [Here Command](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#here-command)
    - [Leveling](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#leveling)
    - [Misc Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#misc-commands)
