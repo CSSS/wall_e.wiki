@@ -9,7 +9,7 @@
    - [Helper Commands/Classes](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#helper-commandsclasses)
  - Commands
    - [Administration Commands](https://github.com/CSSS/wall_e/wiki/Administration-Commands)
-   - [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#ban-features-and-commands)
+   - [Ban Features and Commands](https://github.com/CSSS/wall_e/wiki/Ban-Features-and-Commands)
    - [Health Check Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#health-check-commands)
    - [Help Command](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#help-command)
    - [Here Command](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#here-command)
