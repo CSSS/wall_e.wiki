@@ -1,0 +1,202 @@
+  - [Bot Channel Manager](#bot-channel-manager)
+  - [Why no Staging Guild?](#why-no-staging-guild)
+  - [How Help Messages are Deleted](#how-help-messages-are-deleted)
+  - [How Logging is Done](#how-logging-is-done)
+    - [logger Setup](#logger-setup)
+    - [How Log file contents are uploaded to discord](#how-log-file-contents-are-uploaded-to-discord)
+  - [How Errors are handled](#how-errors-are-handled)
+    - [How Errors in Command are Handled](#how-errors-in-command-are-handled)
+    - [How Errors are Reported on Github](#how-errors-are-reported-on-github)
+    - [How `_warn` and `_error` channels can be cleared](#how-_warn-and-_error-channels-can-be-cleared)
+  - [Config Variables](#config-variables)
+    - [What is `WallEConfig`?](#what-is-walleconfig)
+    - [Where/how is `WallEConfig` used?](#wherehow-is-walleconfig-used)
+    - [How does `WallEConfig` set the variables?](#how-does-walleconfig-set-the-variables)
+      - [How the environment variable get set?](#how-the-environment-variable-get-set)
+  - [Helper Commands/Classes](#helper-commandsclasses)
+    - [How/Why Embed Creation is Standardized](#howwhy-embed-creation-is-standardized)
+    - [Pagination](#pagination)
+    - [Custom Send Function](#custom-send-function)
+    - [Why a custom bot class is implemented](#why-a-custom-bot-class-is-implemented)
+
+# Bot Channel Manager
+
+There are 2 types of text channels that the bot keeps track of/interacts with:
+ 1. Log Channels
+ 1. Functionality Channels [for lack of a better word]
+
+The logs channels are the ones under the category `WALL-E LOGS` on the CSSS Discord Guild. these are created by the [`create_or_get_channel_id_for_service`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/bot_channel_manager.py#L117)
+
+Functionality Channels are ones that are used for any other reason, from creating the channel where reminders are sent to channels where role-commands are limited to, etc. These are created by the [`create_or_get_channel_id`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/bot_channel_manager.py#L192)
+
+
+The major difference between those 2 functions are just that the log channels are created under the `WALL-E LOGS` category while the functional category creates the channel with no logic for where to place it. It is up to the moderator of the guild to place the functional channels bot channels in the correct place.
+
+
+# Why no Staging Guild?
+https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L66-L72
+
+# How Help Messages are Deleted
+As you may have noticed, help messages auto-delete after a period of time. I implemented this auto-delete as there's really no reason for them to stick around after the user has learnt what they need to learn and pollute the channel.
+
+There were 2 ways to implement the auto-delete.
+ 1. use the python `sleep` command to wait a period of time and then delete within the same function that sends off the help message. This would have been done right after the function that returns the `msg` variable in pieces of [code like this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56) [there are multiple instances of that kind of logic in that file]. It would have replaced the code that starts with `await HelpMessage.insert_record(`. There is one problem with this approach however, and that is that if someone called the help command and then before the delete kicks in, if wall_e is restarted for any reason, then the help message will be left behind and someone has to manually go in there and delete it. To address this problem, I went with option 2.
+ 1. A way to address being able to delete an existing help message even after a restart is to persist the details of the help message. And this is where the database comes in. As you can see from the code block [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/help_commands.py#L49-L56), I save the necessary details about the help message to the database. The `message_id` and `channel_id` are necessary for actually deleting the message. `time_created` is necessary to know when to delete the message. `channel_name` is really just in case debugging was ever needed.  
+  
+**How does the help message actually get deleted?**  
+
+discord.py thankfully has a mechanism perfectly suited for this kind of background task, called appropriately [`tasks`](https://discordpy.readthedocs.io/en/stable/ext/tasks/index.html). I started the task [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L52) and the task that does the deletion is [here](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/delete_help_messages.py)
+
+
+# How Logging is Done
+
+## logger Setup
+Every cog class makes the [`following calls`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L40-L44) to [`setup_logger.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/setup_logger.py) which does the logging setup.
+
+There are 2 functions that sets up the logging:
+ 1. `sys`'s redirector setup function `_setup_sys_logger`: since Python has a great feature where you can pretty easily direct even python errors to a logger, I have a function that does that setup early in [`global_vars.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/global_vars.py#L16) so that any errors will be caught by the logger as early as possible.
+ 1. service's logger setup function `_setup_logger`: each cog class [amongst other places] initializes their [`logger in their constructor`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L40-L44). Anything that goes into the service logger will also get caught by the `sys` logger. So `sys` logger will for the most part capture logs that have already been printed by a service logger. except in the case of python exception/errors, those will always only be caught by `sys` logger. The only error caught by a service's logger is things the developer purposefully logged at the error level, like [this](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L282)
+
+
+## How Log file contents are uploaded to discord
+First off, **why** are log files uploaded to discord?  
+cause it's easy to look at them quickly by opening discord then it is by sshing into the wall_e server.
+
+Taking, `Misc` by example, the [`upload_` functions](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L56-L80) calls `start_file_uploading` which calls a bunch of functions, one of them being making a [background `task`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/file_uploading.py#L27-L31) for [`log_channel.py`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/log_channel.py), what this does it just continuously read the log file created by the logger object and anytime there is any new lines in the file, they will be read and then written to the correct text channel.
+
+
+
+
+# How Errors are handled
+
+## How Errors in Command are Handled
+What happens if the discord.py library experiences an error?  
+the default error handlers are [overwritten](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L49-L50) with the error handlers in [`error_handlers.py`](https://github.com/CSSS/wall_e/blob/master/wall_e/overriden_coroutines/error_handlers.py).
+
+This gives us the option to handle some errors more gracefully, like send the user a message back on discord with details of the error so they know how to correctly call a command or allows us to just [log](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L115-L117) the error and move on. Or if all else fails and an unexpected and unknown exception is encountered, then the full [stack-trace is printed](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/error_handlers.py#L169-L183)
+
+## How Errors are Reported on Github
+In addition to uploading errors to discord, I also had the bot create [issues on the wall_e GitHub repo](https://github.com/CSSS/wall_e/issues). why?
+ 1. better error tracking
+ 1. I personally go to discord maybe once a week and if it's only reported there, I'd be rather late in fixing it.
+
+How does it work?
+
+the same [`upload_` functions](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/extensions/misc.py#L56-L80) also [creates a task](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/file_uploading.py#L32-L34) for each log file for each cog. 
+
+the [`error_reporter.py`](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/error_reporter.py) will run just on the debug file and through [some logic](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/error_reporter.py#L27-L50) I had to play around with, where I tried my best to ensure that a stack-trace for a particular error get [reported to github](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/create_github_issue.py) issue only once.
+
+
+## How `_warn` and `_error` channels can be cleared
+What needs to happen after an issue the bot experienced has been fixed?  
+ 1. the GitHub issue needs to be [closed](https://github.com/CSSS/wall_e/issues/646)
+ 1. the text channels need to be cleared.
+
+If you want to clear a `_warn` or `_error` channel, you can do that with emoji reactions.
+
+if you want to delete all the messages in the channel, you can just emoji react with `:arrow_up:` and that will trigger the [`reaction_detected`](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/overriden_coroutines/detect_reactions.py#L65C11-L65C28) function that was registered [here](https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L51) to happen whenever an emoji reaction is detected to a message.
+
+![the up arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/up_arrow.png)
+If the up arrow is detected, that function will delete all the messages in the channel that the up arrow was detected, starting from the message that was reacted to and up in the conversation history. Any messages after the message with the reaction will be left.
+
+**However**, if you want to delete a stack-trace but not the ones above it, you need to first react to the top-most message to delete with the `:arrow_down:` emoji before using the `:arrow_up:`
+
+![the down arrow reaction](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/down_arrow.png)
+
+# Config Variables
+
+Like any respectable code-base, wall_e has a need for config variables that dictate anything from the names of the channels to use for certain purposes to the database connection.
+
+You can see the list of config variables that wall_e pulls in the [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini)
+
+the wall_e code-base configuration variable setup is configured to use the following concepts:
+
+ 1. [INI file](https://en.wikipedia.org/wiki/INI_file)
+ 1. [Environment variable](https://en.wikipedia.org/wiki/Environment_variable)
+    1. [.env file](https://medium.com/@michaeldipasquale313/using-env-files-what-they-are-and-when-to-use-them-4f4812c5732f)
+ 1. [configparser](https://docs.python.org/3/library/configparser.html)
+
+## What is `WallEConfig`?
+
+the [class](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py) that handles the setup and initialization of the configuration variables that wall_e needs.
+
+## Where/how is `WallEConfig` used?
+
+The first piece of logic that uses the `WallEConfig` logic is actually the script that [sets up the Django connection](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/django_settings.py#L6). It needs the environment variable to get the necessary credentials for setting up a connection to the database.
+
+Right after the Django connection is established, then wall_e [itself](https://github.com/CSSS/wall_e/blob/42f5332444785fe5c95acea006d7b3208cabe1e5/wall_e/utilities/global_vars.py#L14) uses the `WallEConfig` logic. That `wall_e_config` is used in multiple files and classes as it's the entry-point to getting the value of a config variables from inside the code.
+
+## How does `WallEConfig` set the variables?
+
+There is some complexity here that I will attempt to break down.
+
+The first thing that `WallEConfig` does is to read in the specified [ini](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py#L15-L22) file that it will use to create the general structure of the config object `self.config`.
+
+Then it will [iterate](https://github.com/CSSS/wall_e/blob/3fefbff2db5301cf1a95a946543aae6a610b800c/wall_e/utilities/config/config.py#L24-L28) through each `key`/`value` in `self.config`.
+
+If any of the values it read from the `.ini` have a corresponding environment entry, the `.ini` value will be replaced with the environment entry.
+
+### How the environment variable get set?
+As you may notice, [local.ini](https://github.com/CSSS/wall_e/blob/56be95e4bc0d31549d0b8619c9f678a6862e7f3f/wall_e/utilities/config/local.ini) contains no actual values.
+
+This is because I wanted the `.local.ini` to be a representative only of the possible variables that wall_e will read. Not an indicator of the values themselves. This was done for a two-fold reason:
+
+ 1. I found myself often changing the values of certain variables that wall_e would need to read via configuration and given that `local.ini` is a file in the repo, I didn't like have to constantly mess with git as I changed the values
+ 1. I wanted to give fellow developers the freedom to set the variables to whatever they wanted and not have to be defaulted to the values I prefer.
+
+As such, how the values are read is:
+ 1. an `.env` file is created by the [.run_walle.py](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L427-L445) at the [following location](https://github.com/CSSS/wall_e/blob/f16e8c0993fc5620dd863a2acc39ec7f9f6c9c2e/.run_walle.py#L11) with the necessary variables
+ 1. Then when running wall_e in PyCharm, I have setup my Run Configuration to set the environment variables using that file.![pulling env variables from Run Configurations](https://raw.githubusercontent.com/CSSS/wall_e/master/.documentation_pictures/working_on_bot/specify_env_in_pycharm.png)
+
+# Helper Commands/Classes
+
+## How/Why Embed Creation is Standardized
+As you can see [here](https://discord.com/developers/docs/resources/message#embed-object-embed-limits), the embed objects on discord have limits to how many characters each field can take. As well as the number of fields that an embed can contain.
+
+Having people make their own embeds in the code and send it obviously can be done, but given that embeds are commonly created with dynamic strings where the content is determined at run-time, there is not often a guarantee that the limitations won't be exceeded. And if limitations are exceeded, what happens is the bot does not respond to the command and instead throws out a stack trace error and the user will most likely not know what happened as it's not intuitive for most of the CSSS Discord Guild users to know to check the logs if the bot acts weird.
+
+So the best way to handle this kind of situation imo was to setup a centralized helper method for creating embeds that will check each given input to make sure it fits within the limits set by discord, and if not, instead of a completed embed being returned, `False` is returned and the it's on the developer of the particular logic being implemented to decide what to do if what they are using to create an embed exceeds the limits.
+
+As you can see here:
+https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/extensions/reminders.py#L151-L174
+
+
+## Pagination
+
+A very basic functionality of the bot is just the ability to paginate. the way that navigation works is that the bot adds certain reactions to an embed message in order to provide navigation, specifically, the forward [⏩], backward [⏪] or done [✅] emoji. Then when someone clicks on one of the emojis, there is a loop running that will detect that reaction and change the page variables [`prev_page` and `current_page` ] accordingly: https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L100-L141
+
+We used to use a pagination helper function that did just pagination of a text message and nothing special, the [`paginate`](https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L148) function. However that was last used back when the `role` and `Role` commands used it [they now use the embed paginator too]. Now the pagination function use exclusively is the [`paginate_embed`](https://github.com/CSSS/wall_e/blob/125a6aea87fed3afccaabda1b910a94ff279a3db/wall_e/utilities/paginate.py#L12) function which is capable of paginating through embed messages as the name suggests.
+
+
+## Custom Send Function
+
+Given that the bot sometimes sends message that can be long in length and therefore will hit the limitation of <2000 characters, there was a need for a function that can take in the desired attributes of a message [`content`, `tts`, `embed`, `file`, etc] and be capable of automatically breaking down the `contents` into multiple messages that are each 2000 characters in length at max.
+
+This was particularly useful for the `.exc` command that admins can run, as `ls -l` can have a very big output.
+
+## Why a custom bot class is implemented
+
+As you may have noticed if you have looked online for examples of discord bots and also when trying to troubleshoot an issue, that the most common way to initialize a `bot` object is by doing 
+```python
+bot = commands.Bot(command_prefix='.', intents=intents, help_command=EmbedHelpCommand())
+```
+
+but we have a custom python class called [`WalleBot`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/wall_e_bot.py#L32) that we initialize instead with
+```python
+bot = WalleBot()
+```
+[`global_vars.py`](https://github.com/CSSS/wall_e/blob/master/wall_e/utilities/global_vars.py#L42)
+
+First things first, what is going on with `WalleBot` it's relationship with `commands.Bot` is something called inheritance, [this video](https://www.youtube.com/watch?v=RSl87lqOXDE) is a good introduction to that concept [feel free to look for more videos if you need help understanding]
+
+So, why I implemented a custom bot subclass? the bot class itself is the basic essentials that a discord bot needs to be able to initialize and connect to the discord API.
+
+**However**, our bot has several things it needs on top of that, from a custom initialization code [for setting the `BotChannelManager` to the `command_prefix` to the `help_command`] to updating the `run` command so that the custom `log_handler` is automatically specified, to all the custom listeners that are added in the `setup_hook`.
+
+Basically, there are several custom configurations that the CSSS Discord Guild Bot need to function correctly and therefore making it appropriate to create a custom bot to setup those custom initializations while setting up the general connection to discord's API.
+
+To see a more clear representation of the benefits of the custom class, take a look at the `setup` function in each of the [`extensions`](https://github.com/CSSS/wall_e/tree/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/extensions) folders. As you may notice, each cog is available only on the CSSS discord guild [and not as a global command] despite the fact that when doing `bot.add_cog`, we are not specifying any discord guild and that usually leads to the commands being global commands.
+
+This is because in [`wall_e_bot.py`](https://github.com/CSSS/wall_e/blob/af6cb0365c98ab31ff4dfbee3b9f0a5fb6d4525f/wall_e/utilities/wall_e_bot.py#L95-L105), we are overriding the `Bot.add_cog` method to ensure that the guild  object is specified before calling the `Bot.add_cog` method that is being overridden [aka the superclass]. This way we are ensuring that regardless of whether or not the developer of an extension remembered to include the `guild` in the call to `add_cog`, that parameter will still be used in the call to `Bot.add_cog`.
+
+This centralization of code logic is a benefit of the custom `WalleBot` class.
