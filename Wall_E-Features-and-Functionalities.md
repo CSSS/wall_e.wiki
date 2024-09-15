@@ -1,6 +1,6 @@
   - [Misc Functionalities](#misc-functionalities)
     - [Bot Channel Manager](#bot-channel-manager)
-    - [Why no Testing Guild?](#why-no-testing-guild)
+    - [Why no Staging Guild?](#why-no-staging-guild)
     - [How Help Messages are Deleted](#how-help-messages-are-deleted)
     - [How Logging is Done](#how-logging-is-done)
       - [logger Setup](#logger-setup)
@@ -93,7 +93,7 @@ Functionality Channels are ones that are used for any other reason, from creatin
 The major difference between those 2 functions are just that the log channels are created under the `WALL-E LOGS` category while the functional category creates the channel with no logic for where to place it. It is up to the moderator of the guild to place the functional channels bot channels in the correct place.
 
 
-## Why no Testing Guild?
+## Why no Staging Guild?
 https://github.com/CSSS/wall_e/blob/adf353123ae4ab5127d017702579962fe1e4c3c2/wall_e/utilities/wall_e_bot.py#L66-L72
 
 ## How Help Messages are Deleted
