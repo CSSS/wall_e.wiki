@@ -18,7 +18,7 @@
    - [Moderation Commands](https://github.com/CSSS/wall_e/wiki/Moderation-Commands)
    - [Reminder Commands](https://github.com/CSSS/wall_e/wiki/Reminder-Commands)
    - [Role Commands](https://github.com/CSSS/wall_e/wiki/Role-Commands)
-   - [SFU Commands](https://github.com/CSSS/wall_e/wiki/wall_e-Features-and-Functionalities#sfu-commands)
+   - [SFU Commands](https://github.com/CSSS/wall_e/wiki/SFU-Commands)
  - [Working on wall_e](https://github.com/CSSS/wall_e/wiki/Working-on-wall_e)
    - [CSSS Discord Bot Accounts](https://github.com/CSSS/wall_e/wiki/CSSS-Discord-Bot-Accounts)
    - [Managing CSSS Discord Bots](https://github.com/CSSS/wall_e/wiki/Managing-CSSS-Discord-Bots)
