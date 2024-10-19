@@ -28,7 +28,7 @@ cd /path/to/wall_e_models
 
 **Validating the code locally:**
 ```shell
-./CI/user_scripts/test_walle.sh
+./CI/validate_and_deploy/1_validate/run_local_formatting_test.sh
 ```
 # FAQs  
 ## Issue: Experiencing a networking issue with docker-compose
