@@ -116,8 +116,20 @@ However, the creation of the above mentioned services required one of 2 approach
 
 I am a fan of single-purpose repos so I went with option 2. and this created a need for a decision about **how** to share that django app across 3 services.
 
-When I first did this, I was not aware of the existence of [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules), that may have been a better approach. I only knew of sharing python code via [PyPI](https://pypi.org/), which in retrospect, is not the best use case as code that is published on PyPI is generally meant for more generic/general purpose usages and `wall_e_models` django app is really only specifically useful for WALL_E db access.
+This is done via [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
 
-Additionally, if you want to make changes to the `wall_e_models`, the process [due to the PyPi nature of the structure] of linking the separate repo under the `WALL_E` repo is not very intuitive. in that one respect, I believe the git submodule would have provided a far better user experience.
+this makes the process of updating the wall_e_models different in the following ways.
+1. when cloning `wall_e` or `wall_e_member_update_listener` or `wall_e_api`, you need to use `git clone --recurse-submodules` instead or just `git clone` to ensure that on checkout, the submodules code is also placed where it needs to be.
+2. Updates:
+```bash
+# for the repo you are making the update from, you need to execute the below commands before pushing to master
+cd .wall_e_models
+# git add and commit and push whatever changes you need to push to wall_e_models
+cd ../
+git add .wall_e_models # so that the containing repo is also aware of the commit you just made to wall_e_models and can use those latest changes
+git commit and push to the containing repo
 
-Nevertheless, I created the [wall_e_models](https://github.com/CSSS/wall_e_models) and published it to [PyPI](https://pypi.org/project/wall-e-models/).
+# For the other repos that needs those changes, you can do 
+git submodule update
+git push
+```
