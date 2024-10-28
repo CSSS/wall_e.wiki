@@ -130,6 +130,8 @@ git add .wall_e_models # so that the containing repo is also aware of the commit
 git commit and push to the containing repo
 
 # For the other repos that needs those changes, you can do 
-git submodule update
+git submodule update --remote
+git add .wall_e_models
+git commit
 git push
 ```
