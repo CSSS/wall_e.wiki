@@ -120,18 +120,4 @@ This is done via [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submo
 
 this makes the process of updating the wall_e_models different in the following ways.
 1. when cloning `wall_e` or `wall_e_member_update_listener` or `wall_e_api`, you need to use `git clone --recurse-submodules` instead or just `git clone` to ensure that on checkout, the submodules code is also placed where it needs to be.
-2. Updates:
-```bash
-# for the repo you are making the update from, you need to execute the below commands before pushing to master
-cd .wall_e_models
-# git add and commit and push whatever changes you need to push to wall_e_models
-cd ../
-git add .wall_e_models # so that the containing repo is also aware of the commit you just made to wall_e_models and can use those latest changes
-git commit and push to the containing repo
-
-# For the other repos that needs those changes, you can do 
-git submodule update --remote
-git add .wall_e_models
-git commit
-git push
-```
+2. [Updates](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e#1-to-make-any-needed-changes-to-the-models)
