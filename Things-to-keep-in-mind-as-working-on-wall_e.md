@@ -6,18 +6,21 @@
 - [Variable Initialization Details](#variable-initialization-details)
 
 # 1. To make any needed changes to the models
-## 1.1. Setup wall_e_models locally
-```shell
-git clone <fork of https://github.com/CSSS/wall_e_models.git> #do not do this in the wall_e repo
+```bash
+# for the repo you are making the update from, you need to execute the below commands before pushing to master
+cd .wall_e_models
+# git add and commit and push whatever changes you need to push to wall_e_models
+cd ../
+git add .wall_e_models # so that the containing repo is also aware of the commit you just made to wall_e_models and can use those latest changes
+git commit and push to the containing repo
 
-cd /path/to/walle_repo/wall_e
-ln -sn /path/to/wall_e_models/wall_e_models wall_e_models
+# If you need to bring in changes from other repos that contain wall_e_models repo
+git submodule update --remote
+git add .wall_e_models
+git commit
+git push
 ```
-## 1.2. To save changes made to wall_e_models
-```
-cd /path/to/wall_e_models
-# git add, commit and push and changes to your forked models repo and then open a PR to https://github.com/CSSS/wall_e_models.git
-```
+
 # 2. Local Testing Tips
 * if you are done deving locally, you can run `/delete_log_channels` to delete all the log channels that wall_e created for better visibility into which cogs had which errors
 * If you want to wipe a channel after populating it with a lot of test messages, just run `/purge_messages <last_x_messages_to_delete>`
