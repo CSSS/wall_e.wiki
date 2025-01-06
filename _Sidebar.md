@@ -26,6 +26,7 @@
    - [wall_e Discord.py Coding Tips](https://github.com/CSSS/wall_e/wiki/wall_e-Discord.py-Coding-Tips)
    - [Things to keep in mind as working on wall_e](https://github.com/CSSS/wall_e/wiki/Things-to-keep-in-mind-as-working-on-wall_e)
      - [PR Checklist](https://github.com/CSSS/wall_e/wiki/PR-Checklist)
+   - [How to make any needed changes to the models](https://github.com/CSSS/wall_e/wiki/How-to-make-any-needed-changes-to-the-models)
    - [Becoming a Bot_manager](https://github.com/CSSS/wall_e/wiki/Becoming-a-Bot_manager)
    - [Discord.py Features and Functionalities](https://github.com/CSSS/wall_e/wiki/Discord.py-Features-and-Functionalities)
  - [wall_e PROD infrastructure](https://github.com/CSSS/wall_e/wiki/wall_e-PROD-infrastructure)
